@@ -1,4 +1,4 @@
-# EkaPaara — Frontend Prototype
+# EkaPaara-Agentic-Government-Errand-Assistant
 
 **EkaPaara** (*"Done in one visit"* / *"එක ගමනින් වැඩේ ඉවරයි"* / *"ஒரே பயணத்தில் பணி முடியும்"*) is a responsive, multilingual frontend prototype of an agentic assistant designed to help residents in Sri Lanka complete government and university errands in a single, well-prepared visit.
 
