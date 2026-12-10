@@ -1,0 +1,125 @@
+:root {
+  /* Palette: deep teal ink for trust, peacock teal for action, mango for warmth, cool mist ground.
+     Variable names are kept from v1 so every existing component inherits the new look. */
+  --color-teal: #0A6F66;
+  --color-teal-hover: #07564F;
+  --color-teal-soft: #E1F3F1;
+  --color-teal-border: #B3DCD8;
+  --color-ink: #073B3A;      /* text-ish ink: flips in dark mode */
+  --color-deep: #073B3A;     /* always-dark teal for backgrounds */
+  --color-on-accent: #FFFFFF;
+  --color-surface-2: #F7FBFA;
+  --glass: rgba(237, 246, 245, 0.82);
+  --seg: rgba(7, 59, 58, 0.07);
+  --hair: rgba(7, 59, 58, 0.08);
+  color-scheme: light;
+
+  --color-saffron: #FFB627;
+  --color-saffron-soft: #FFF3D6;
+  --color-saffron-text: #7A4E00;
+  --color-saffron-border: #FFD98A;
+
+  --color-ivory: #EDF6F5;
+  --color-ivory-muted: #E0EEEC;
+  --color-white: #FFFFFF;
+
+  --color-charcoal: #0B2E2D;
+  --color-slate: #4E6665;
+  --color-border: #D2E3E1;
+  --color-border-strong: #AFCBC8;
+
+  --color-green: #17734A;
+  --color-green-soft: #E3F6EA;
+  --color-green-border: #A9DDBF;
+
+  --color-terracotta: #C0392C;
+  --color-terracotta-soft: #FDEBE8;
+  --color-terracotta-border: #F2B8B1;
+
+  /* Typography: a friendly display face for headlines, a clean text face for reading.
+     Noto Sinhala/Tamil sit in the stack so mixed-language content never falls to a system font. */
+  --font-display: 'Bricolage Grotesque', 'Noto Sans Sinhala', 'Noto Sans Tamil', 'Nirmala UI', system-ui, sans-serif;
+  --font-sans: 'Figtree', 'Noto Sans Sinhala', 'Noto Sans Tamil', 'Nirmala UI', 'Iskoola Pota', 'Latha', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --text-xs: 0.8rem;
+  --text-sm: 0.92rem;
+  --text-base: 1rem;
+  --text-lg: 1.2rem;
+  --text-xl: 1.45rem;
+  --text-2xl: 1.9rem;
+  --text-hero: clamp(2.1rem, 5.2vw, 3.6rem);
+
+  --leading-tight: 1.15;
+  --leading-normal: 1.55;
+  --leading-relaxed: 1.7;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 3rem;
+
+  /* Radii scale with the size of the surface: small controls stay tight, big surfaces get soft. */
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-full: 9999px;
+
+  /* Shadows are tinted with the ink colour instead of neutral grey. */
+  --shadow-sm: 0 1px 2px rgba(7, 59, 58, 0.06), 0 1px 1px rgba(7, 59, 58, 0.04);
+  --shadow-md: 0 8px 24px rgba(7, 59, 58, 0.09);
+  --shadow-lg: 0 18px 44px rgba(7, 59, 58, 0.14);
+
+  --touch-min: 46px;
+  --sidebar-width: 252px;
+  --header-height: 68px;
+  --mobile-nav-height: 66px;
+
+  --transition-fast: 160ms cubic-bezier(0.3, 0.7, 0.4, 1);
+}
+
+/* Dark theme: same names, new values. Surfaces are deep teal-black, accents brighten for contrast. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-teal: #34C0B2;
+  --color-teal-hover: #5BD3C6;
+  --color-teal-soft: #113937;
+  --color-teal-border: #1F5A56;
+  --color-ink: #E4F4F1;
+  --color-deep: #0A4A47;
+  --color-on-accent: #031A19;
+  --color-surface-2: #0C2928;
+  --glass: rgba(6, 26, 26, 0.78);
+  --seg: rgba(255, 255, 255, 0.08);
+  --hair: rgba(255, 255, 255, 0.08);
+
+  --color-saffron-soft: #35280A;
+  --color-saffron-text: #FFD680;
+  --color-saffron-border: #6A4D10;
+
+  --color-ivory: #061A1A;
+  --color-ivory-muted: #0D2A29;
+  --color-white: #0E2B2A;
+
+  --color-charcoal: #E4F4F1;
+  --color-slate: #9DBBB7;
+  --color-border: #1C403E;
+  --color-border-strong: #2E625E;
+
+  --color-green: #4FD18E;
+  --color-green-soft: #11372A;
+  --color-green-border: #1F6B49;
+
+  --color-terracotta: #FF8B7E;
+  --color-terracotta-soft: #3D1B18;
+  --color-terracotta-border: #7C342D;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.38);
+  --shadow-lg: 0 18px 44px rgba(0, 0, 0, 0.5);
+}
