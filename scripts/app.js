@@ -137,8 +137,14 @@
     passSavedToast: false,
     speechModalOpen: false,
     speechTarget: 'home',
-    speechStatus: 'idle', // 'idle' | 'listening' | 'unsupported' | 'denied'
+    speechStatus: 'idle', // 'idle' | 'listening' | 'recording' | 'transcribing' | 'unsupported' | 'denied' | 'error'
+    speechErrorMsg: '',
     recognition: null,
+    mediaRecorder: null,
+    mediaStream: null,
+    audioChunks: [],
+    recordSeconds: 0,
+    recordTimer: null,
   };
 
   function nextMsgId() {
@@ -843,7 +849,23 @@
     render();
   }
 
-  // Speech recognition
+  // Speech recognition & voice-note recording
+  function stopRecordingResources() {
+    if (state.recordTimer) {
+      clearInterval(state.recordTimer);
+      state.recordTimer = null;
+    }
+    if (state.mediaStream) {
+      try {
+        state.mediaStream.getTracks().forEach(function (track) { track.stop(); });
+      } catch (e) {
+        // ignore
+      }
+      state.mediaStream = null;
+    }
+    state.mediaRecorder = null;
+  }
+
   function stopSpeech() {
     if (state.recognition) {
       try {
@@ -852,9 +874,95 @@
         // ignore
       }
     }
-    if (state.speechStatus === 'listening') {
+    if (state.mediaRecorder && state.mediaRecorder.state !== 'inactive') {
+      try {
+        state.mediaRecorder.stop();
+      } catch (e) {
+        // ignore
+      }
+    }
+    stopRecordingResources();
+    if (state.speechStatus === 'listening' || state.speechStatus === 'recording') {
       state.speechStatus = 'idle';
     }
+  }
+
+  function startVoiceNoteRecording() {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
+      state.speechStatus = 'unsupported';
+      render();
+      return;
+    }
+    stopSpeech();
+    state.speechErrorMsg = '';
+    state.audioChunks = [];
+    state.recordSeconds = 0;
+
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+      const mimeType = MediaRecorder.isTypeSupported('audio/webm') ? 'audio/webm' : '';
+      const recorder = mimeType ? new MediaRecorder(stream, { mimeType: mimeType }) : new MediaRecorder(stream);
+      state.mediaStream = stream;
+      state.mediaRecorder = recorder;
+      state.speechStatus = 'recording';
+
+      recorder.ondataavailable = function (e) {
+        if (e.data && e.data.size > 0) state.audioChunks.push(e.data);
+      };
+
+      recorder.onstop = function () {
+        const chunks = state.audioChunks.slice();
+        const usedMime = recorder.mimeType || 'audio/webm';
+        stopRecordingResources();
+        if (state.speechStatus !== 'transcribing' || chunks.length === 0) {
+          return;
+        }
+        const blob = new Blob(chunks, { type: usedMime });
+        if (!window.EkaPaaraApi || !window.EkaPaaraApi.sendVoice) {
+          state.speechStatus = 'error';
+          state.speechErrorMsg = 'Backend voice endpoint is not available.';
+          render();
+          return;
+        }
+        window.EkaPaaraApi.sendVoice(state.session, state.lang, blob, 'voice-note.webm').then(function (res) {
+          if (res && res.ok && res.data && res.data.transcript) {
+            state.speechStatus = 'idle';
+            state.speechModalOpen = false;
+            const spoken = res.data.transcript.trim();
+            if (state.speechTarget === 'home') {
+              state.currentView = 'chat';
+              state.mobileTab = 'chat';
+            }
+            processUserMessage(spoken, false);
+          } else {
+            state.speechStatus = 'error';
+            state.speechErrorMsg = (res && res.error) || 'Backend offline or STT key not configured. Choose a sample phrase below.';
+          }
+          render();
+        });
+      };
+
+      state.recordTimer = setInterval(function () {
+        state.recordSeconds += 1;
+        if (state.recordSeconds >= 60) {
+          sendRecordedVoiceNote();
+          return;
+        }
+        render();
+      }, 1000);
+
+      recorder.start();
+      render();
+    }).catch(function (err) {
+      state.speechStatus = err && err.name === 'NotAllowedError' ? 'denied' : 'unsupported';
+      render();
+    });
+  }
+
+  function sendRecordedVoiceNote() {
+    if (!state.mediaRecorder || state.mediaRecorder.state === 'inactive') return;
+    state.speechStatus = 'transcribing';
+    render();
+    state.mediaRecorder.stop();
   }
 
   function startSpeech(target) {
@@ -2132,35 +2240,96 @@
             ),
           ]),
           h('div', { style: { display: 'flex', flexDirection: 'column', gap: 'var(--space-4)' } }, [
-            state.speechStatus === 'listening'
+            state.speechStatus === 'recording'
               ? h(
                   'div',
                   {
                     style: {
                       padding: 'var(--space-4)',
                       borderRadius: 'var(--radius-md)',
-                      backgroundColor: 'var(--color-teal-soft)',
-                      border: '1px solid var(--color-teal-border)',
-                      color: 'var(--color-teal)',
+                      backgroundColor: 'var(--color-terracotta-soft)',
+                      border: '1px solid var(--color-terracotta-border)',
+                      color: 'var(--color-terracotta)',
                       fontWeight: '600',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      gap: 'var(--space-3)',
                     },
                   },
-                  tr.speech.listening
+                  [
+                    h('span', null, '● Recording voice note… ' + Math.floor(state.recordSeconds / 60) + ':' + String(state.recordSeconds % 60).padStart(2, '0')),
+                    h(
+                      'button',
+                      {
+                        type: 'button',
+                        className: 'ek-btn ek-btn--primary ek-btn--sm',
+                        onClick: sendRecordedVoiceNote,
+                      },
+                      'Send voice note'
+                    ),
+                  ]
                 )
-              : h(
-                  'div',
-                  {
-                    style: {
-                      padding: 'var(--space-4)',
-                      borderRadius: 'var(--radius-md)',
-                      backgroundColor: 'var(--color-saffron-soft)',
-                      border: '1px solid var(--color-saffron-border)',
-                      color: 'var(--color-saffron-text)',
-                      fontSize: 'var(--text-sm)',
+              : state.speechStatus === 'transcribing'
+                ? h(
+                    'div',
+                    {
+                      style: {
+                        padding: 'var(--space-4)',
+                        borderRadius: 'var(--radius-md)',
+                        backgroundColor: 'var(--color-teal-soft)',
+                        border: '1px solid var(--color-teal-border)',
+                        color: 'var(--color-teal)',
+                        fontWeight: '600',
+                      },
                     },
+                    'Transcribing voice note…'
+                  )
+                : state.speechStatus === 'listening'
+                  ? h(
+                      'div',
+                      {
+                        style: {
+                          padding: 'var(--space-4)',
+                          borderRadius: 'var(--radius-md)',
+                          backgroundColor: 'var(--color-teal-soft)',
+                          border: '1px solid var(--color-teal-border)',
+                          color: 'var(--color-teal)',
+                          fontWeight: '600',
+                        },
+                      },
+                      tr.speech.listening
+                    )
+                  : h(
+                      'div',
+                      {
+                        style: {
+                          padding: 'var(--space-4)',
+                          borderRadius: 'var(--radius-md)',
+                          backgroundColor: 'var(--color-saffron-soft)',
+                          border: '1px solid var(--color-saffron-border)',
+                          color: 'var(--color-saffron-text)',
+                          fontSize: 'var(--text-sm)',
+                        },
+                      },
+                      state.speechStatus === 'error'
+                        ? state.speechErrorMsg
+                        : state.speechStatus === 'denied'
+                          ? tr.speech.denied
+                          : tr.speech.unsupported
+                    ),
+            (state.speechStatus !== 'recording' && state.speechStatus !== 'transcribing') &&
+              h('div', { style: { display: 'flex', gap: 'var(--space-2)', flexWrap: 'wrap' } }, [
+                h(
+                  'button',
+                  {
+                    type: 'button',
+                    className: 'ek-btn ek-btn--soft',
+                    onClick: startVoiceNoteRecording,
                   },
-                  state.speechStatus === 'denied' ? tr.speech.denied : tr.speech.unsupported
+                  'Record voice note (Audio → Backend STT)'
                 ),
+              ]),
             h('div', null, [
               h('p', { style: { fontSize: 'var(--text-xs)', fontWeight: '700', color: 'var(--color-slate)' } }, tr.speech.sampleHeading),
               h(
