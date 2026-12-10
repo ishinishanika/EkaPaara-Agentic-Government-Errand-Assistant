@@ -43,3 +43,12 @@ def email_subjects() -> dict:
 def email_body(name: str) -> str:
     """name: decision_approve | decision_reject | decision_request_info | document"""
     return load_text(f"emails/{name}.txt")
+
+
+def email_html(name: str) -> str:
+    """HTML fragment for an email body (see templates/emails/html/)."""
+    return load_text(f"emails/html/{name}.html")
+
+
+def email_layout() -> str:
+    return load_text("emails/html/layout.html")

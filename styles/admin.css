@@ -336,3 +336,7 @@ body { min-height: 100vh; background: var(--color-ivory); }
 .ax-send { border: 1.5px dashed var(--color-border-strong); border-radius: var(--radius-lg); padding: 1.1rem; display: grid; gap: 0.6rem; background: var(--color-surface-2); }
 .ax-send h3 { margin: 0; font-size: 1.05rem; }
 .ax-send .ad-actions .ek-btn { flex: 1 1 200px; }
+
+/* OnePath logo in the officer console sidebar */
+.ax-logo { background: none; box-shadow: none; width: 46px; height: 46px; }
+.ax-logo__img { width: 46px; height: 46px; display: block; object-fit: contain; }

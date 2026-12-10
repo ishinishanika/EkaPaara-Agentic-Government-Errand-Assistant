@@ -1,9 +1,13 @@
 Subject: Your OnePath request was not approved
 From: OnePath <onepath87@gmail.com>
 To: nimali@example.com
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="===============5748186953679100319=="
+
+--===============5748186953679100319==
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
-MIME-Version: 1.0
 
 Hello Nimali,
 
@@ -22,3 +26,98 @@ Open OnePath: http://localhost:5173
 
 This is a prototype. Offices, fees and appointments are simulated.
 Please do not reply to this email; it is sent from an unattended mailbox.
+
+--===============5748186953679100319==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<!doctype html>
+<html lang=3D"en">
+  <head>
+    <meta charset=3D"utf-8" />
+    <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-scale=3D=
+1" />
+    <title>Your OnePath request was not approved</title>
+  </head>
+  <body style=3D"margin:0;padding:0;background-color:#EDF6F5;font-family:Figt=
+ree,'Segoe UI',Arial,sans-serif;color:#0B2E2D;">
+    <div style=3D"display:none;max-height:0;overflow:hidden;opacity:0;color:#=
+EDF6F5;">ID card (NIC) =C2=B7 EP-NI-2026-4410</div>
+    <table role=3D"presentation" width=3D"100%" cellpadding=3D"0" cellspacing=
+=3D"0" style=3D"background-color:#EDF6F5;padding:28px 12px;">
+      <tr>
+        <td align=3D"center">
+          <table role=3D"presentation" width=3D"100%" cellpadding=3D"0" cells=
+pacing=3D"0" style=3D"max-width:600px;background-color:#FFFFFF;border-radius:=
+22px;overflow:hidden;box-shadow:0 12px 30px rgba(7,59,58,0.12);">
+            <tr>
+              <td style=3D"background-color:#0A6F66;background-image:linear-g=
+radient(135deg,#0F9489,#073B3A);padding:28px 32px;">
+                <div style=3D"font-family:'Bricolage Grotesque',Arial,sans-se=
+rif;font-size:26px;font-weight:800;color:#FFFFFF;letter-spacing:-0.01em;">One=
+Path</div>
+                <div style=3D"font-size:13px;color:#CFEFEA;margin-top:4px;">D=
+one in one visit =C2=B7 =E0=B6=91=E0=B6=9A =E0=B6=9C=E0=B6=B8=E0=B6=B1=E0=B7=
+=92=E0=B6=B1=E0=B7=8A =E0=B7=80=E0=B7=90=E0=B6=A9=E0=B7=9A =E0=B6=89=E0=B7=80=
+=E0=B6=BB=E0=B6=BA=E0=B7=92 =C2=B7 =E0=AE=92=E0=AE=B0=E0=AF=87 =E0=AE=AA=E0=
+=AE=AF=E0=AE=A3=E0=AE=A4=E0=AF=8D=E0=AE=A4=E0=AE=BF=E0=AE=B2=E0=AF=8D =E0=AE=
+=AA=E0=AE=A3=E0=AE=BF =E0=AE=AE=E0=AF=81=E0=AE=9F=E0=AE=BF=E0=AE=AF=E0=AF=81=
+=E0=AE=AE=E0=AF=8D</div>
+              </td>
+            </tr>
+            <tr>
+              <td style=3D"padding:32px;">
+                <span style=3D"display:inline-block;background-color:#FDEBE8;=
+color:#C0392C;font-weight:700;font-size:13px;padding:6px 14px;border-radius:9=
+99px;">Not approved</span>
+<h1 style=3D"font-family:'Bricolage Grotesque',Arial,sans-serif;font-size:28p=
+x;line-height:1.2;margin:18px 0 8px;color:#073B3A;">Hello Nimali,</h1>
+<p style=3D"margin:0;font-size:16px;line-height:1.6;">An officer could not ap=
+prove your request.</p>
+<table role=3D"presentation" width=3D"100%" cellpadding=3D"0" cellspacing=3D"=
+0" style=3D"background-color:#F7FBFA;border:1px solid #D2E3E1;border-radius:1=
+6px;margin:18px 0;"><tr><td style=3D"padding:14px 18px;"><table role=3D"prese=
+ntation" width=3D"100%" cellpadding=3D"0" cellspacing=3D"0"><tr><td style=3D"=
+padding:6px 0;color:#4E6665;font-size:13px;width:110px;vertical-align:top;">S=
+ervice</td><td style=3D"padding:6px 0;font-weight:700;color:#0B2E2D;font-size=
+:15px;">ID card (NIC)</td></tr><tr><td style=3D"padding:6px 0;color:#4E6665;f=
+ont-size:13px;width:110px;vertical-align:top;">Reference</td><td style=3D"pad=
+ding:6px 0;font-weight:700;color:#0B2E2D;font-size:15px;">EP-NI-2026-4410</td=
+></tr></table></td></tr></table>
+<table role=3D"presentation" width=3D"100%" cellpadding=3D"0" cellspacing=3D"=
+0" style=3D"margin:6px 0 0;"><tr><td style=3D"background-color:#FFF3D6;border=
+-left:4px solid #FFB627;border-radius:12px;padding:14px 16px;"><div style=3D"=
+font-size:12px;font-weight:700;color:#7A4E00;text-transform:uppercase;letter-=
+spacing:0.05em;margin-bottom:4px;">Officer&#39;s note</div><div style=3D"font=
+-size:15px;line-height:1.6;color:#0B2E2D;white-space:pre-line;">Photo is too =
+dark to read.</div></td></tr></table>
+<p style=3D"margin:18px 0 0;font-size:15px;line-height:1.6;">Please read the =
+officer's note above. You can sign in to OnePath to correct the request and s=
+end it again.</p>
+<table role=3D"presentation" cellpadding=3D"0" cellspacing=3D"0" style=3D"mar=
+gin:24px 0 4px;"><tr><td style=3D"background-color:#FFB627;border-radius:999p=
+x;"><a href=3D"http://localhost:5173" style=3D"display:inline-block;padding:1=
+4px 26px;font-weight:800;font-size:16px;color:#073B3A;text-decoration:none;">=
+Open OnePath</a></td></tr></table>
+              </td>
+            </tr>
+            <tr>
+              <td style=3D"padding:20px 32px;background-color:#F7FBFA;border-=
+top:1px solid #D2E3E1;font-size:12px;color:#4E6665;line-height:1.7;">
+                <a href=3D"http://localhost:5173" style=3D"color:#0A6F66;font=
+-weight:700;text-decoration:none;">Open OnePath</a><br />
+                This is a prototype. Offices, fees and appointments are simul=
+ated.<br />
+                Please do not reply to this email; it is sent from an unatten=
+ded mailbox.
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>
+
+--===============5748186953679100319==--

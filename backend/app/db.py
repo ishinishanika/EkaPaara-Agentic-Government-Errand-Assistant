@@ -39,6 +39,7 @@ class SqliteStore:
                 except ValueError: pass
         return d
     def insert(self, table, row):
+        if table == "audit_log": row = {k: v for k, v in row.items() if k != "id"}  # integer id, set by the database
         row = self._enc(row)
         with self.lock:
             self.c.execute(f"insert into {table}({','.join(row)}) values({','.join('?'*len(row))})", tuple(row.values()))

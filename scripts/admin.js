@@ -97,7 +97,7 @@
     sync(); return b;
   }
 
-  function logo() { var m = el('div', 'ax-logo'); m.append(ic('inbox', 22)); return m; }
+  function logo() { var m = el('div', 'ax-logo'), im = el('img', 'ax-logo__img'); im.src = 'assets/brand/onepath-mark.png'; im.alt = ''; im.width = 44; im.height = 44; m.append(im); return m; }
 
   // ---------- sign in ----------
   function renderLogin(message) {

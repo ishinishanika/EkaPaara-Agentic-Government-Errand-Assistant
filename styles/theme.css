@@ -251,3 +251,7 @@ html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *
 .ek-step__num .ek-ic { vertical-align: middle; }
 .eka-chat__close .ek-ic { color: #fff; }
 .eka-fab__tip .ek-ic { color: var(--color-teal); vertical-align: -0.25em; }
+
+/* Brand mark: the OnePath logo image replaces the old drawn icon */
+.ek-brand__mark { background: none; box-shadow: none; border-radius: 0; width: 42px; height: 42px; }
+.ek-brand__img { width: 42px; height: 42px; display: block; object-fit: contain; }
