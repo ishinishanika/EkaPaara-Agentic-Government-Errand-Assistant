@@ -1,10 +1,10 @@
 import asyncio, hmac, json, os
 from typing import Literal
-from fastapi import Depends, FastAPI, Header, HTTPException, Response
+from fastapi import Depends, FastAPI, File, Form, Header, HTTPException, Query, Response, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
-from . import agent, auth, db, engine, mock_services, smart_routes, tools
+from . import agent, auth, db, engine, mock_services, smart_routes, speech, tools
 
 app = FastAPI(title="EkaPaara API", version="0.1.0")
 app.add_middleware(CORSMiddleware, allow_origins=[o.strip() for o in os.getenv("FRONTEND_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173").split(",")],
@@ -45,6 +45,40 @@ def get_case(cid: str):
 def chat(cid: str, b: ChatIn):
     _need(cid)
     return {"reply": agent.handle(cid, b.text, b.files), "case": get_case(cid)}
+
+@app.post("/api/cases/{cid}/voice")
+async def voice_note(
+    cid: str,
+    file: UploadFile = File(...),
+    language: str = Form(default=""),
+    transcript_hint: str = Form(default=""),
+):
+    c = _need(cid)
+    audio_bytes = await file.read()
+    lang_hint = language or c.get("language") or "en"
+    try:
+        res = speech.transcribe(
+            audio_bytes,
+            mime_type=file.content_type or "audio/ogg",
+            language=lang_hint,
+            hint=transcript_hint,
+        )
+    except speech.SpeechError as e:
+        msg = str(e)
+        status_code = 503 if "not configured" in msg.lower() else 422
+        raise HTTPException(status_code, msg)
+
+    if res["language"] in ("si", "ta", "en") and res["language"] != c.get("language"):
+        db.update_case(cid, language=res["language"])
+    db.audit(cid, "voice_note", {"provider": res["provider"], "language": res["language"], "bytes": len(audio_bytes)})
+    reply = agent.handle(cid, res["transcript"], [])
+    return {
+        "transcript": res["transcript"],
+        "language": res["language"],
+        "provider": res["provider"],
+        "reply": reply,
+        "case": get_case(cid),
+    }
 
 class DocIn(BaseModel):
     doc_type: str = "document"
@@ -235,10 +269,109 @@ def case_updates(cid: str):
     """What the citizen sees: the officer's latest decision and note (no internal data)."""
     return _review(_need(cid))
 
+def _find_or_create_phone_case(phone: str, language: str = "en") -> str:
+    existing = db.store().select("cases", {"phone": phone}, order="created_at desc")
+    for c in existing:
+        if c.get("status") != "closed":
+            return c["id"]
+    return db.create_case(phone, language)
+
+
+def _download_whatsapp_media(media_id: str):
+    import httpx
+
+    token = os.getenv("WHATSAPP_TOKEN", "")
+    if not token or not media_id:
+        return None, None
+    headers = {"Authorization": f"Bearer {token}"}
+    meta = httpx.get(f"https://graph.facebook.com/v21.0/{media_id}", headers=headers, timeout=15.0)
+    meta.raise_for_status()
+    info = meta.json()
+    media_url = info.get("url")
+    if not media_url:
+        return None, None
+    bin_resp = httpx.get(media_url, headers=headers, timeout=25.0)
+    bin_resp.raise_for_status()
+    return bin_resp.content, info.get("mime_type") or "audio/ogg"
+
+
+def _send_whatsapp_text(to_phone: str, text: str):
+    import httpx
+
+    token = os.getenv("WHATSAPP_TOKEN", "")
+    phone_id = os.getenv("WHATSAPP_PHONE_NUMBER_ID", "")
+    if not token or not phone_id or not to_phone or not text:
+        return False
+    httpx.post(
+        f"https://graph.facebook.com/v21.0/{phone_id}/messages",
+        headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
+        json={
+            "messaging_product": "whatsapp",
+            "to": to_phone,
+            "type": "text",
+            "text": {"body": text[:4096]},
+        },
+        timeout=15.0,
+    ).raise_for_status()
+    return True
+
+
 @app.get("/api/whatsapp/webhook")
-def wa_verify(): return {"todo": "Meta verification handshake (hub.challenge) goes here"}
+def wa_verify(
+    hub_mode: str = Query(default="", alias="hub.mode"),
+    hub_verify_token: str = Query(default="", alias="hub.verify_token"),
+    hub_challenge: str = Query(default="", alias="hub.challenge"),
+):
+    expected = os.getenv("WHATSAPP_VERIFY_TOKEN", "")
+    if hub_mode == "subscribe" and expected and hmac.compare_digest(hub_verify_token, expected):
+        return Response(content=hub_challenge, media_type="text/plain")
+    raise HTTPException(403, "invalid WhatsApp verify token")
+
 
 @app.post("/api/whatsapp/webhook")
 def wa_inbound(payload: dict):
-    # TODO step 6: map phone -> case, transcribe voice notes, pass photos to validate_document, reply via Cloud API
-    return {"received": True}
+    processed = []
+    for entry in payload.get("entry") or []:
+        for change in entry.get("changes") or []:
+            value = change.get("value") or {}
+            for msg in value.get("messages") or []:
+                phone = str(msg.get("from") or "").strip()
+                if not phone:
+                    continue
+                cid = _find_or_create_phone_case(phone)
+                mtype = msg.get("type")
+                if mtype == "text":
+                    text = ((msg.get("text") or {}).get("body") or "").strip()
+                    if text:
+                        reply = agent.handle(cid, text, [])
+                        _send_whatsapp_text(phone, reply)
+                        processed.append({"case_id": cid, "type": "text", "reply": reply})
+                elif mtype == "audio":
+                    audio_obj = msg.get("audio") or {}
+                    media_id = audio_obj.get("id", "")
+                    hint = audio_obj.get("transcript_hint", "")
+                    try:
+                        if hint and speech.provider() == "mock":
+                            audio_bytes, mime = b"mock-audio", audio_obj.get("mime_type") or "audio/ogg"
+                        else:
+                            audio_bytes, mime = _download_whatsapp_media(media_id)
+                        if not audio_bytes:
+                            raise speech.SpeechError("Unable to download WhatsApp voice note media.")
+                        res = speech.transcribe(audio_bytes, mime_type=mime, hint=hint)
+                        if res["language"] in ("si", "ta", "en"):
+                            db.update_case(cid, language=res["language"])
+                        db.audit(cid, "whatsapp_voice_note", {"media_id": media_id, "language": res["language"]})
+                        reply = agent.handle(cid, res["transcript"], [])
+                        _send_whatsapp_text(phone, reply)
+                        processed.append({
+                            "case_id": cid,
+                            "type": "audio",
+                            "transcript": res["transcript"],
+                            "language": res["language"],
+                            "reply": reply,
+                        })
+                    except Exception as exc:
+                        err_reply = "Sorry, I could not hear that voice note clearly. Please try again or type your message."
+                        _send_whatsapp_text(phone, err_reply)
+                        processed.append({"case_id": cid, "type": "audio", "error": str(exc)})
+    return {"received": True, "processed": processed}

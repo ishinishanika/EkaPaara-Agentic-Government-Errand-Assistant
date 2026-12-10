@@ -53,5 +53,28 @@
     passQrUrl: function (session) {
       return session.backendCaseId ? BASE + '/api/cases/' + session.backendCaseId + '/pass.png' : null;
     },
+    sendVoice: function (session, lang, audioBlob, filename) {
+      return withCase(session, lang, function (cid) {
+        var ctrl = new AbortController();
+        var timer = setTimeout(function () { ctrl.abort(); }, 15000);
+        var fd = new FormData();
+        fd.append('file', audioBlob, filename || 'voice-note.webm');
+        fd.append('language', lang || 'en');
+        var headers = window.EkaAccount && window.EkaAccount.authHeader ? window.EkaAccount.authHeader() : {};
+        return fetch(BASE + '/api/cases/' + cid + '/voice', {
+          method: 'POST',
+          headers: headers,
+          body: fd,
+          signal: ctrl.signal,
+        })
+          .then(function (r) {
+            return r.json().catch(function () { return {}; }).then(function (body) {
+              return r.ok ? { ok: true, data: body } : { ok: false, error: body.detail || 'Voice upload failed' };
+            });
+          })
+          .catch(function () { return null; })
+          .then(function (v) { clearTimeout(timer); return v; });
+      });
+    },
   };
 })();
