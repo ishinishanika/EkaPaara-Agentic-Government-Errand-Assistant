@@ -2,6 +2,7 @@
   'use strict';
 
   const D = window.EkaPaaraData;
+  const Api = window.EkaPaaraApi;
 
   function nowTimeLabel() {
     return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
@@ -120,7 +121,8 @@
   // Application State
   const state = {
     lang: 'en',
-    currentView: 'home', // 'home' | 'chat' | 'pass' | 'requests'
+    currentView: 'home', // 'home' | 'chat' | 'pass' | 'requests' | 'tools' | 'account'
+    accountMode: 'login',
     mobileTab: 'chat', // 'chat' | 'progress'
     homeDraft: '',
     chatDraft: '',
@@ -205,6 +207,7 @@
     return span.firstElementChild;
   }
 
+
   function statusBadgeEl(status, label) {
     const icons = {
       done: '<svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -228,6 +231,8 @@
       home: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 10.5L12 3L21 10.5V20C21 20.55 20.55 21 20 21H15V14.5H9V21H4C3.45 21 3 20.55 3 20V10.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
       chat: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5.5C4 4.67 4.67 4 5.5 4H18.5C19.33 4 20 4.67 20 5.5V15.5C20 16.33 19.33 17 18.5 17H9L4 21V5.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
       pass: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M8 9H16M8 13H13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="15" cy="16.5" r="1.5" fill="currentColor"/></svg>',
+      tools:
+        '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2" stroke="currentColor" stroke-width="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="2" stroke="currentColor" stroke-width="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M17 13.5v7M13.5 17h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
       requests:
         '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 7H19M5 12H19M5 17H14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
     };
@@ -568,23 +573,35 @@
     }
 
     const previewUrl = file.type.startsWith('image/') ? URL.createObjectURL(file) : null;
-    state.session.documentState = {
-      fileName: file.name,
-      fileSizeLabel: sizeLabel,
-      status: 'readable',
-      previewUrl: previewUrl,
-      confirmed: false,
-    };
-    state.session.steps = D.createInitialSteps({
-      understand: 'done',
-      requirements: 'done',
-      documents: 'in_progress',
+    Api.validateDoc(state.session, state.lang, file.name).then(function (res) {
+      const ok = !res || res.ok; // no backend -> built-in simulated check passes
+      state.session.documentState = {
+        fileName: file.name,
+        fileSizeLabel: sizeLabel,
+        status: ok ? 'readable' : 'retake',
+        previewUrl: previewUrl,
+        confirmed: false,
+        backendReason: res && !res.ok ? res.reason : null,
+      };
+      state.session.steps = D.createInitialSteps({
+        understand: 'done',
+        requirements: 'done',
+        documents: ok ? 'in_progress' : 'attention',
+      });
+      state.session.expandedSteps = { documents: true };
+      render();
     });
-    state.session.expandedSteps = { documents: true };
-    render();
   }
 
   function handleTrySampleDoc(mode) {
+    if (mode === 'error') return applySampleDoc(mode);
+    const name = mode === 'readable' ? 'Degree_Certificate_Sample.png' : 'Blurry_NIC_Photo_Sample.jpg';
+    Api.validateDoc(state.session, state.lang, name).then(function (res) {
+      applySampleDoc(res ? (res.ok ? 'readable' : 'retake') : mode);
+    });
+  }
+
+  function applySampleDoc(mode) {
     if (mode === 'readable') {
       state.session.documentState = {
         fileName: 'Degree_Certificate_Sample.png',
@@ -645,9 +662,18 @@
     });
     state.session.expandedSteps = { prepare: true };
 
-    runWithWorking(
-      ['Preparing draft application form…', 'Checking available counter appointment slots…'],
-      function () {
+    state.isWorking = true;
+    state.workingSteps = ['Preparing draft application form…', 'Checking available counter appointment slots…'];
+    render();
+    Api.prepare(state.session, state.lang, state.session.serviceId || 'transcript', {
+      university: uni,
+      graduation_year: year,
+      document: docName,
+    }).then(function (prep) {
+      state.session.backendSlot = prep && prep.proposed_slot ? prep.proposed_slot : null;
+      runWithWorking(
+        ['Preparing draft application form…', 'Checking available counter appointment slots…'],
+        function () {
         state.session.stage = D.TRANSCRIPT_STAGES.AWAITING_APPROVAL;
         state.session.approvalState = {
           approved: false,
@@ -656,6 +682,7 @@
             uni +
             '.',
           infoIncluded:
+            (window.EkaTools.applicantLine() ? 'Applicant: ' + window.EkaTools.applicantLine() + ' \u2022 ' : '') +
             'University: ' +
             uni +
             ' • Graduation Year: ' +
@@ -664,7 +691,12 @@
             docName +
             ' (local demo only)',
           recipient: office.officeName,
-          feeAndSlot: office.fee + ' • Proposed slot: Tuesday, 15 Dec 2026, 9:30 AM – 10:00 AM',
+          feeAndSlot:
+            office.fee +
+            ' • Proposed slot: ' +
+            (state.session.backendSlot
+              ? formatSlot(state.session.backendSlot)
+              : 'Tuesday, 15 Dec 2026, 9:30 AM – 10:00 AM'),
         };
         state.session.steps = D.createInitialSteps({
           understand: 'done',
@@ -681,22 +713,42 @@
           text: D.buildApprovalIntro(uni, year, docName, state.lang),
           widget: 'approval_card',
         });
-      }
-    );
+        }
+      );
+    });
+  }
+
+  function formatSlot(slot) {
+    const d = new Date(slot.date + 'T' + slot.time + ':00');
+    const end = new Date(d.getTime() + 30 * 60000);
+    const fmt = function (x) { return x.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }); };
+    const wd = d.toLocaleDateString('en-US', { weekday: 'long' });
+    const rest = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+    return wd + ', ' + rest + ', ' + fmt(d) + ' – ' + fmt(end);
   }
 
   function handleApproveSubmission() {
+    if (state.isWorking) return;
+    Api.approve(state.session).then(function (res) {
+      finishApproval(res);
+    });
+  }
+
+  function finishApproval(res) {
     const uni = state.session.university || 'University of Moratuwa';
     const year = state.session.gradYear || '2023';
     const office = D.getOfficeInfo(uni);
-    const refNo = 'EP-TR-2026-4819';
+    const slot = res && res.slot && res.slot.date ? res.slot : null;
+    const refNo = (res && res.submission && res.submission.reference) || 'EP-TR-2026-4819';
+    const slotText = slot ? formatSlot(slot).split(', ') : null; // [weekday, "15 Dec 2026", "time – time"]
 
     const newPassData = {
       referenceNumber: refNo,
       officeName: office.officeName,
       officeAddress: office.address,
-      appointmentDate: 'Tuesday, 15 Dec 2026',
-      appointmentTime: '9:30 AM – 10:00 AM',
+      appointmentDate: slotText ? slotText[0] + ', ' + slotText[1] : 'Tuesday, 15 Dec 2026',
+      appointmentTime: slotText ? slotText[2] : '9:30 AM – 10:00 AM',
+      backendQrUrl: Api.passQrUrl(state.session),
       feeNote: office.fee + ' (pay at university shroff counter — demo)',
       instructions:
         'Arrive 15 minutes before your slot and present reference ' +
@@ -1005,10 +1057,10 @@
   function renderHomeView() {
     const tr = t();
     const shortcuts = [
-      { key: 'transcript', icon: '🎓' },
-      { key: 'police', icon: '🛡️' },
-      { key: 'nic', icon: '🪪' },
-      { key: 'utility', icon: '⚡' },
+      { key: 'transcript', icon: 'graduation' },
+      { key: 'police', icon: 'shield' },
+      { key: 'nic', icon: 'idcard' },
+      { key: 'utility', icon: 'bolt' },
     ];
 
     const inputEl = h('input', {
@@ -1027,8 +1079,9 @@
 
     return h('div', { className: 'ek-home' }, [
       h('section', { className: 'ek-hero' }, [
+        h('div', { className: 'ek-hero__main' }, [
         h('div', { className: 'ek-hero__eyebrow' }, [
-          h('span', { 'aria-hidden': 'true' }, '●'),
+          h('span', { 'aria-hidden': 'true', className: 'ek-ic-wrap' }, [window.EkaIcons.el('spark', 15)]),
           h('span', null, tr.home.eyebrow),
         ]),
         h('h1', { className: 'ek-hero__title' }, tr.home.title),
@@ -1105,11 +1158,12 @@
                     processUserMessage('I need my university transcript for overseas studies', true);
                   },
                 },
-                tr.shortcuts.transcript.title + ' →'
+                [tr.shortcuts.transcript.title, window.EkaIcons.el('arrow-right', 16)]
               ),
             ]),
           ]
         ),
+        ]),
       ]),
 
       h('section', { 'aria-labelledby': 'shortcuts-heading' }, [
@@ -1141,13 +1195,27 @@
                 },
               },
               [
-                h('span', { className: 'ek-shortcut-card__icon', 'aria-hidden': 'true' }, item.icon),
+                h('span', { className: 'ek-shortcut-card__icon', 'aria-hidden': 'true' }, [window.EkaIcons.el(item.icon, 28)]),
                 h('span', { className: 'ek-shortcut-card__title' }, tr.shortcuts[item.key].title),
                 h('span', { className: 'ek-shortcut-card__desc' }, tr.shortcuts[item.key].desc),
               ]
             );
           })
         ),
+      ]),
+
+      h('div', { className: 'ek-scene' }, [h('img', { src: 'assets/town-scene.jpg', alt: '', loading: 'lazy' })]),
+
+      h('section', { 'aria-labelledby': 'more-heading' }, [
+        h('h2', { id: 'more-heading', style: { fontSize: 'var(--text-lg)', marginBottom: 'var(--space-3)' } }, window.EkaTools.strings(state.lang).moreTitle),
+        h('div', { className: 'tl-more' }, ['docs', 'office'].map(function (k) {
+          const tt = window.EkaTools.strings(state.lang);
+          return h('button', { type: 'button', className: 'tl-more__card', onClick: function () { window.EkaTools.setTab(k); state.currentView = 'tools'; render(); } }, [
+            h('span', { className: 'tl-more__ic', 'aria-hidden': 'true' }, [window.EkaIcons.el({ docs: 'scan', office: 'map', lang: 'translate' }[k], 24)]),
+            h('strong', null, tt.cards[k][0]),
+            h('span', { className: 'tl-more__d' }, tt.cards[k][1]),
+          ]);
+        })),
       ]),
 
       h('section', { 'aria-labelledby': 'recent-heading' }, [
@@ -1174,7 +1242,7 @@
                   render();
                 },
               },
-              tr.home.viewAllRequests + ' →'
+              [tr.home.viewAllRequests, window.EkaIcons.el('arrow-right', 16)]
             ),
           ]
         ),
@@ -1324,7 +1392,7 @@
               className: 'ek-btn ek-btn--primary',
               onClick: handleContinueAfterDocument,
             },
-            tr.documents.continueBtn + ' →'
+            [tr.documents.continueBtn, window.EkaIcons.el('arrow-right', 16)]
           ),
         ]),
     ]);
@@ -1469,7 +1537,7 @@
                   render();
                 },
               },
-              tr.pass.title + ' →'
+              [tr.pass.title, window.EkaIcons.el('arrow-right', 16)]
             ),
           ]),
       ]);
@@ -1683,7 +1751,7 @@
                     h(
                       'span',
                       { className: 'ek-step__num ek-step__num--' + step.status, 'aria-hidden': 'true' },
-                      step.status === 'done' ? '✓' : String(index + 1)
+                      step.status === 'done' ? window.EkaIcons.el('check', 15) : String(index + 1)
                     ),
                     h('span', { className: 'ek-step__title' }, stepCopy.title),
                   ]),
@@ -1761,7 +1829,7 @@
               },
               'aria-hidden': 'true',
             },
-            '✓'
+            [window.EkaIcons.el('inbox', 30)]
           ),
           h('h2', { style: { marginBottom: 'var(--space-2)' } }, tr.pass.emptyTitle),
           h('p', { style: { color: 'var(--color-slate)', maxWidth: '46ch', margin: '0 auto var(--space-5)' } }, tr.pass.emptyBody),
@@ -1845,7 +1913,9 @@
               ),
             ]),
             h('div', { className: 'ek-pass__qr-box' }, [
-              renderDecorativeQr(passData.referenceNumber),
+              passData.backendQrUrl
+                ? h('img', { src: passData.backendQrUrl, alt: 'One-Trip Pass QR code', width: '96', height: '96', style: { display: 'block' } })
+                : renderDecorativeQr(passData.referenceNumber),
               h('div', { style: { fontSize: '0.72rem', fontWeight: '700', color: 'var(--color-slate)' } }, tr.pass.qrLabel),
               h('div', { style: { fontSize: '0.72rem' } }, tr.pass.qrNote),
             ]),
@@ -1919,7 +1989,7 @@
                   fontWeight: '600',
                 },
               },
-              '✓ ' + tr.pass.savedToast
+              [window.EkaIcons.el('check', 16), tr.pass.savedToast]
             ),
 
           h('div', { className: 'no-print', style: { display: 'flex', flexWrap: 'wrap', gap: 'var(--space-3)' } }, [
@@ -1956,7 +2026,7 @@
                   render();
                 },
               },
-              '← ' + tr.pass.backToRequest
+              [window.EkaIcons.el('arrow-left', 16), tr.pass.backToRequest]
             ),
           ]),
         ]),
@@ -2058,7 +2128,7 @@
                   render();
                 },
               },
-              '✕'
+              [window.EkaIcons.el('close', 18)]
             ),
           ]),
           h('div', { style: { display: 'flex', flexDirection: 'column', gap: 'var(--space-4)' } }, [
@@ -2153,31 +2223,66 @@
     );
   }
 
+  // Theme switch: flips <html data-theme>, persists the choice, and animates via CSS (no re-render needed).
+  function themeToggleEl() {
+    const btn = h('button', { type: 'button', className: 'ek-theme', 'aria-label': 'Switch to dark mode', title: 'Dark / light mode' });
+    btn.innerHTML =
+      '<svg class="i-sun" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7L7 17M17 7l1.7-1.7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' +
+      '<svg class="i-moon" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z" fill="currentColor"/><circle cx="17.5" cy="6" r="1" fill="currentColor"/><circle cx="20" cy="9.5" r="0.7" fill="currentColor"/></svg>';
+    function sync() {
+      const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+      btn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+      btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+    }
+    btn.addEventListener('click', function () {
+      const root = document.documentElement;
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.classList.add('theme-anim');
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('ekapaara-theme', next); } catch (e) {}
+      sync();
+      if (window.EkaMascot) window.EkaMascot.react(next === 'dark' ? 'sleepy' : 'happy', 1800);
+      setTimeout(function () { root.classList.remove('theme-anim'); }, 450);
+    });
+    sync();
+    return btn;
+  }
+
   function render() {
     const root = document.getElementById('app');
     if (!root) return;
 
     const tr = t();
     const activeBadge = getActiveStatusBadge();
+    if (window.EkaMascot) {
+      window.EkaMascot.sync({
+        working: activeBadge === 'in_progress' && state.currentView === 'chat' && !!state.session.steps.length && document.querySelector('.ek-typing-dots') !== null,
+        attention: activeBadge === 'approval' || activeBadge === 'attention',
+        done: activeBadge === 'done',
+      });
+    }
     const navItems = [
       { id: 'home', label: tr.nav.home },
       { id: 'chat', label: tr.nav.chat },
       { id: 'pass', label: tr.nav.pass },
       { id: 'requests', label: tr.nav.requests },
+      { id: 'tools', label: window.EkaTools.strings(state.lang).title },
     ];
 
     let mainViewEl;
     if (state.currentView === 'home') mainViewEl = renderHomeView();
     else if (state.currentView === 'chat') mainViewEl = renderWorkspaceView();
     else if (state.currentView === 'pass') mainViewEl = renderPassView();
+    else if (state.currentView === 'tools') mainViewEl = window.EkaTools.view({ lang: state.lang });
+    else if (state.currentView === 'account') mainViewEl = window.EkaAccount.view({
+      lang: state.lang, mode: state.accountMode,
+      setMode: function (m) { state.accountMode = m; render(); },
+      onDone: function () { state.currentView = 'home'; render(); window.scrollTo(0, 0); },
+      onLogout: function () { state.accountMode = 'login'; state.currentView = 'home'; render(); },
+    });
     else mainViewEl = renderRequestsView();
 
     const appEl = h('div', { className: 'ek-app' }, [
-      h('div', { className: 'ek-proto-banner no-print', role: 'note' }, [
-        h('span', { 'aria-hidden': 'true' }, 'ⓘ'),
-        h('span', null, tr.prototypeBanner),
-      ]),
-
       h('header', { className: 'ek-header no-print' }, [
         h('div', { className: 'ek-accent-bar', 'aria-hidden': 'true' }),
         h('div', { className: 'ek-header__inner' }, [
@@ -2226,6 +2331,8 @@
                 );
               })
             ),
+            themeToggleEl(),
+            window.EkaAccount.chip({ lang: state.lang, onOpen: function () { state.accountMode = 'login'; state.currentView = 'account'; render(); window.scrollTo(0, 0); } }),
             h(
               'button',
               {
@@ -2288,7 +2395,7 @@
                 display: 'flex',
                 flexDirection: 'column',
                 gap: 'var(--space-2)',
-                backgroundColor: '#FCFBF7',
+                backgroundColor: 'var(--color-surface-2)',
               },
             },
             [
@@ -2344,5 +2451,9 @@
     }
   });
 
-  document.addEventListener('DOMContentLoaded', render);
+  document.addEventListener('DOMContentLoaded', function () {
+    render();
+    window.EkaAccount.onChange(function () { if (state.currentView !== 'account') render(); });
+    window.EkaAccount.verify().then(function () { render(); });
+  });
 })();

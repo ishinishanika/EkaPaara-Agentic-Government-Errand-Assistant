@@ -1,0 +1,253 @@
+/* Theme layer v2: loaded after components.css, so it restyles surfaces without touching component logic. */
+body {
+  font-family: var(--font-sans);
+  background:
+    radial-gradient(900px 420px at 88% -80px, rgba(255, 182, 39, 0.18), transparent 70%),
+    radial-gradient(700px 380px at -10% 10%, rgba(11, 127, 118, 0.14), transparent 70%),
+    var(--color-ivory);
+  background-attachment: fixed;
+}
+h1, h2, h3, .ek-brand__name, .ek-step__title, .ek-pass__banner {
+  font-family: var(--font-display);
+  letter-spacing: -0.015em;
+}
+
+/* Header: floating glass bar */
+.ek-proto-banner { background: var(--color-deep); color: #cfeeea; border: 0; }
+.ek-header { background: var(--glass); backdrop-filter: blur(14px) saturate(1.4); border-bottom: 1px solid var(--hair); }
+.ek-accent-bar { height: 3px; background: linear-gradient(90deg, var(--color-teal), var(--color-saffron)); }
+.ek-brand__mark { background: linear-gradient(145deg, var(--color-teal), var(--color-deep)); border-radius: 14px; box-shadow: 0 6px 14px rgba(7, 59, 58, 0.25); }
+.ek-brand__name { font-size: 1.25rem; font-weight: 800; color: var(--color-ink); }
+.ek-lang { background: var(--seg); border-radius: var(--radius-full); padding: 3px; display: inline-flex; gap: 2px; }
+.ek-lang__btn { border: 0; border-radius: var(--radius-full); background: transparent; color: var(--color-slate); font-weight: 600; min-height: 36px; padding: 0 0.85rem; }
+.ek-lang__btn[aria-pressed='true'] { background: var(--color-white); color: var(--color-deep); box-shadow: var(--shadow-sm); }
+
+/* Buttons */
+.ek-btn { border-radius: var(--radius-full); font-weight: 700; transition: transform var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast); }
+.ek-btn--primary { background: linear-gradient(180deg, #0f9489, var(--color-teal)); box-shadow: 0 6px 16px rgba(11, 127, 118, 0.32); }
+.ek-btn--primary:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 10px 22px rgba(11, 127, 118, 0.38); }
+.ek-btn--primary:active:not(:disabled) { transform: translateY(0); }
+.ek-btn--soft { background: var(--color-white); border: 1px solid var(--color-teal-border); color: var(--color-teal-hover); }
+
+/* Cards */
+.ek-card, .ek-request-card, .ek-chat-panel, .ek-progress-card { border-radius: var(--radius-lg); border-color: var(--hair); box-shadow: var(--shadow-md); }
+
+/* Sidebar: pill nav */
+@media (min-width: 960px) {
+  .ek-sidebar { background: transparent; border-right: 0; }
+  .ek-sidebar__btn { border-radius: var(--radius-full); }
+  .ek-sidebar__btn[aria-current='page'] { background: var(--color-deep); color: #fff; border-color: var(--color-deep); box-shadow: 0 8px 18px rgba(7, 59, 58, 0.25); }
+  .ek-sidebar__btn[aria-current='page'] svg { color: var(--color-saffron); }
+}
+.ek-mobile-nav { background: var(--glass); backdrop-filter: blur(14px); border-top: 1px solid var(--color-border); }
+
+/* Hero: the one memorable surface. Deep ink panel, big headline, Eka on the right. */
+.ek-hero {
+  background:
+    radial-gradient(520px 260px at 100% 0, rgba(255, 182, 39, 0.28), transparent 70%),
+    radial-gradient(420px 300px at 0 100%, rgba(15, 148, 137, 0.55), transparent 70%),
+    linear-gradient(150deg, #052e2d, var(--color-deep) 55%, #0a5a55);
+  border: 0;
+  border-radius: var(--radius-xl);
+  padding: clamp(1.4rem, 4vw, 2.6rem);
+  box-shadow: var(--shadow-lg);
+  color: #fff;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: center;
+}
+.ek-hero::before { display: none; }
+.ek-hero::after {
+  /* a dotted "route" line: the one-trip idea, quietly */
+  content: ''; position: absolute; left: -10px; right: -10px; bottom: 22px; height: 0;
+  border-top: 3px dotted rgba(255, 182, 39, 0.35); pointer-events: none;
+}
+.ek-hero__main { position: relative; z-index: 1; min-width: 0; }
+.ek-hero__eyebrow { background: rgba(255, 255, 255, 0.12); color: #bff2ec; }
+.ek-hero__title { font-size: var(--text-hero); font-weight: 800; line-height: 1.05; color: #fff; max-width: 18ch; margin-bottom: var(--space-3); }
+.ek-hero__subtitle { color: #cfe8e5; font-size: var(--text-lg); line-height: 1.5; max-width: 46ch; }
+.ek-hero__bot { position: relative; z-index: 1; width: clamp(150px, 26vw, 230px); margin: 0 auto; }
+.ek-hero__bot .eka-bot { width: 100%; filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.35)); }
+.ek-hero__bot::before {
+  content: ''; position: absolute; inset: 14% 4% 2%; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(124, 245, 232, 0.28), transparent); z-index: -1;
+}
+@media (min-width: 760px) {
+  .ek-hero { grid-template-columns: minmax(0, 1fr) auto; }
+}
+.ek-hero .ek-prompt-box { margin-top: var(--space-4); }
+.ek-prompt-input-wrap { background: var(--color-white); border-radius: var(--radius-full); padding: 6px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25); }
+.ek-prompt-input { border: 0; background: transparent; color: var(--color-deep); }
+.ek-prompt-input:focus { outline: none; box-shadow: none; }
+.ek-prompt-input-wrap:focus-within { outline: 3px solid var(--color-saffron); outline-offset: 2px; }
+.ek-voice-btn { background: rgba(255, 255, 255, 0.12); color: #fff; border: 1px solid rgba(255, 255, 255, 0.28); border-radius: var(--radius-full); }
+.ek-hero .ek-btn--soft { background: rgba(255, 255, 255, 0.12); color: #fff; border-color: rgba(255, 255, 255, 0.28); }
+
+/* Shortcut tiles: each errand gets its own colour so people find it by sight */
+.ek-shortcuts-grid { gap: var(--space-4); }
+.ek-shortcut-card { position: relative; overflow: hidden; border-radius: var(--radius-lg); border: 0; box-shadow: var(--shadow-md); padding: var(--space-5); min-height: 150px; gap: var(--space-3); }
+.ek-shortcut-card::after { content: ''; position: absolute; width: 120px; height: 120px; border-radius: 50%; right: -36px; bottom: -44px; opacity: 0.55; background: var(--tile, var(--color-teal-soft)); }
+.ek-shortcut-card > * { position: relative; z-index: 1; }
+.ek-shortcut-card:nth-child(1) { --tile: #CFEFEA; background: #F1FBF9; }
+.ek-shortcut-card:nth-child(2) { --tile: #FFE3A6; background: #FFF9EA; }
+.ek-shortcut-card:nth-child(3) { --tile: #CDE3FF; background: #F2F8FF; }
+.ek-shortcut-card:nth-child(4) { --tile: #FFD3CC; background: #FFF4F2; }
+.ek-shortcut-card:hover { transform: translateY(-3px) rotate(-0.4deg); box-shadow: var(--shadow-lg); border-color: transparent; }
+.ek-shortcut-card__icon { width: 46px; height: 46px; border-radius: 16px; background: var(--color-white); font-size: 1.4rem; box-shadow: var(--shadow-sm); }
+.ek-shortcut-card__title { font-family: var(--font-display); font-size: var(--text-lg); font-weight: 700; color: var(--color-ink); }
+.ek-shortcut-card__desc { font-size: var(--text-sm); }
+
+/* Chat */
+.ek-msg--assistant .ek-msg__bubble { background: var(--color-white); color: var(--color-charcoal); border-radius: 20px 20px 20px 6px; box-shadow: var(--shadow-sm); border: 0; }
+.ek-msg--user .ek-msg__bubble { background: linear-gradient(160deg, #0f9489, var(--color-teal)); border-radius: 20px 20px 6px 20px; }
+.ek-composer__input { border-radius: var(--radius-full); }
+
+/* Progress steps */
+.ek-step__num { box-shadow: 0 0 0 4px var(--color-ivory); }
+.ek-step--active { background: var(--color-teal-soft); border-radius: var(--radius-md); }
+
+/* One-Trip Pass: ticket with notched edges */
+.ek-pass { border-radius: var(--radius-xl); box-shadow: var(--shadow-lg); overflow: hidden; border: 0; }
+.ek-pass__banner { background: linear-gradient(135deg, var(--color-deep), var(--color-teal)); }
+
+/* Print pass stays plain */
+@media print { body { background: #fff; } }
+
+/* Flow-generated town scene as a quiet backdrop at the bottom of the hero */
+.ek-hero { background-image:
+    linear-gradient(180deg, rgba(5,46,45,0.0) 0%, rgba(5,46,45,0.0) 55%, rgba(5,46,45,0.0) 100%),
+    radial-gradient(520px 260px at 100% 0, rgba(255, 182, 39, 0.28), transparent 70%),
+    linear-gradient(150deg, #052e2d, var(--color-deep) 55%, #0a5a55); }
+.ek-shortcuts-grid::before { content: none; }
+.ek-scene { margin-top: var(--space-6); border-radius: var(--radius-xl); overflow: hidden; box-shadow: var(--shadow-md); aspect-ratio: 16 / 5; }
+.ek-scene img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+
+/* ---- Dark-mode specifics ---- */
+:root[data-theme='dark'] body {
+  background:
+    radial-gradient(900px 420px at 88% -80px, rgba(255, 182, 39, 0.08), transparent 70%),
+    radial-gradient(700px 380px at -10% 10%, rgba(52, 192, 178, 0.10), transparent 70%),
+    var(--color-ivory);
+  background-attachment: fixed;
+}
+:root[data-theme='dark'] .ek-btn--primary { background: var(--color-teal); box-shadow: 0 6px 16px rgba(52, 192, 178, 0.25); }
+:root[data-theme='dark'] .ek-msg--user .ek-msg__bubble { background: var(--color-teal); color: var(--color-on-accent); }
+:root[data-theme='dark'] .ek-shortcut-card:nth-child(1) { --tile: #124542; background: #0D2F2D; }
+:root[data-theme='dark'] .ek-shortcut-card:nth-child(2) { --tile: #4B3A0E; background: #2A2209; }
+:root[data-theme='dark'] .ek-shortcut-card:nth-child(3) { --tile: #173B63; background: #0F2438; }
+:root[data-theme='dark'] .ek-shortcut-card:nth-child(4) { --tile: #5A2620; background: #2F1513; }
+:root[data-theme='dark'] .ek-scene img { filter: brightness(0.82) saturate(0.95); }
+:root[data-theme='dark'] .ek-proto-banner { background: #031312; }
+:root[data-theme='dark'] .ek-sidebar__btn[aria-current='page'] svg { color: var(--color-saffron); }
+:root[data-theme='dark'] .ek-pass__qr-box, :root[data-theme='dark'] .ek-pass__qr-box img { background: #fff; }
+:root[data-theme='dark'] .ek-hero .ek-prompt-input::placeholder { color: var(--color-slate); }
+
+/* ---- Theme switch: sun and moon swap with a spin; the page cross-fades ---- */
+.ek-theme {
+  position: relative; width: 44px; height: 44px; flex: none; border: 1px solid var(--color-border);
+  border-radius: var(--radius-full); background: var(--color-white); color: var(--color-ink);
+  display: grid; place-items: center; overflow: hidden; box-shadow: var(--shadow-sm);
+  transition: background 300ms ease, border-color 300ms ease, transform 160ms ease;
+}
+.ek-theme:hover { transform: rotate(-8deg) scale(1.05); }
+.ek-theme:active { transform: scale(0.94); }
+.ek-theme svg { position: absolute; transition: transform 520ms cubic-bezier(0.5, 1.6, 0.4, 0.9), opacity 260ms ease; }
+.ek-theme .i-sun { color: #E39A00; transform: rotate(0) scale(1); opacity: 1; }
+.ek-theme .i-moon { color: #9FD8FF; transform: rotate(-110deg) scale(0.2); opacity: 0; }
+:root[data-theme='dark'] .ek-theme .i-sun { transform: rotate(110deg) scale(0.2); opacity: 0; }
+:root[data-theme='dark'] .ek-theme .i-moon { transform: rotate(0) scale(1); opacity: 1; }
+
+html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *::after {
+  transition: background-color 380ms ease, color 380ms ease, border-color 380ms ease, box-shadow 380ms ease, fill 380ms ease !important;
+}
+
+.ek-lang__btn[aria-pressed='true'] { color: var(--color-ink); }
+
+.ek-badge { white-space: nowrap; flex: none; }
+
+/* ---- Neon hovers: a thin lit edge plus a soft halo. Brighter in dark, restrained in light. ---- */
+:root { --neon: #00C9BA; --neon-a: rgba(0, 201, 186, 0.55); --neon-b: rgba(0, 201, 186, 0.22); }
+:root[data-theme='dark'] { --neon: #3DFFE9; --neon-a: rgba(61, 255, 233, 0.62); --neon-b: rgba(61, 255, 233, 0.26); }
+
+.ek-btn, .ek-chip, .eka-chip, .eka-act, .ek-sidebar__btn, .ek-mobile-nav__btn, .ek-lang__btn, .ek-voice-btn,
+.ek-icon-btn, .ek-card, .ek-request-card, .ek-step__trigger, .ek-theme, .ek-brand, .ek-shortcut-card,
+.eka-chat__attach, .eka-chat__send, .eka-chat__close, .ek-prompt-input-wrap, .ek-composer__input, .eka-chat__input {
+  transition: box-shadow 220ms ease, border-color 220ms ease, background-color 220ms ease, color 220ms ease, transform 180ms ease, filter 220ms ease;
+}
+
+.ek-btn:hover:not(:disabled), .ek-chip:hover, .eka-chip:hover, .eka-act:hover, .ek-voice-btn:hover, .ek-icon-btn:hover,
+.ek-theme:hover, .eka-chat__attach:hover, .eka-chat__send:hover, .ek-lang__btn:hover:not([aria-pressed='true']),
+.ek-btn:focus-visible, .ek-chip:focus-visible, .eka-chip:focus-visible, .ek-voice-btn:focus-visible, .ek-icon-btn:focus-visible {
+  border-color: var(--neon);
+  box-shadow: 0 0 0 1px var(--neon), 0 0 12px var(--neon-a), 0 0 30px var(--neon-b);
+}
+
+.ek-sidebar__btn:hover:not([aria-current='page']), .ek-mobile-nav__btn:hover {
+  color: var(--color-ink);
+  border-color: var(--neon);
+  box-shadow: 0 0 0 1px var(--neon), 0 0 14px var(--neon-b);
+}
+.ek-sidebar__btn[aria-current='page'] { box-shadow: 0 0 0 1px var(--neon), 0 0 18px var(--neon-a), 0 8px 18px rgba(7, 59, 58, 0.25); }
+
+.ek-card:hover, .ek-request-card:hover, .ek-step__trigger:hover {
+  border-color: var(--neon);
+  box-shadow: 0 0 0 1px var(--neon), 0 0 18px var(--neon-b), var(--shadow-md);
+}
+
+/* each service tile glows in its own colour */
+.ek-shortcut-card:nth-child(1) { --glow: #00C9BA; }
+.ek-shortcut-card:nth-child(2) { --glow: #FFB627; }
+.ek-shortcut-card:nth-child(3) { --glow: #4DA3FF; }
+.ek-shortcut-card:nth-child(4) { --glow: #FF6B5A; }
+.ek-shortcut-card:hover, .ek-shortcut-card:focus-visible {
+  box-shadow: 0 0 0 1.5px var(--glow), 0 0 18px color-mix(in srgb, var(--glow) 60%, transparent), 0 0 44px color-mix(in srgb, var(--glow) 28%, transparent);
+}
+
+/* inputs light up while you type */
+.ek-prompt-input-wrap:focus-within, .ek-composer__input:focus, .eka-chat__input:focus {
+  border-color: var(--neon);
+  box-shadow: 0 0 0 1px var(--neon), 0 0 16px var(--neon-a);
+}
+.ek-prompt-input-wrap:focus-within { outline: none; }
+
+/* the primary button and the robot get a stronger halo */
+.ek-btn--primary:hover:not(:disabled), .eka-chat__send:hover { box-shadow: 0 0 0 1px var(--neon), 0 0 16px var(--neon-a), 0 0 42px var(--neon-b); }
+.eka-bot:hover .eka-robot { filter: drop-shadow(0 0 10px var(--neon-a)); }
+.ek-brand:hover .ek-brand__mark { box-shadow: 0 0 0 1px var(--neon), 0 0 16px var(--neon-a); }
+.ek-theme:hover { border-color: var(--neon); }
+
+@media (hover: none) { .ek-shortcut-card:hover { box-shadow: var(--shadow-md); } }
+
+
+/* ---- Custom icon set ---- */
+.ek-ic { display: inline-block; flex: none; vertical-align: -0.2em; --ic-accent: var(--color-saffron); }
+.ek-ic .s { fill: currentColor; fill-opacity: 0.16; }
+.ek-ic .a { stroke: var(--ic-accent); }
+.ek-ic .af { fill: var(--ic-accent); stroke: var(--ic-accent); }
+.ek-btn .ek-ic, .ek-chip .ek-ic { margin-inline: 0.35em; }
+.ek-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; }
+.ek-btn .ek-ic--arrow-right { transition: transform 200ms ease; }
+.ek-btn:hover .ek-ic--arrow-right { transform: translateX(3px); }
+.ek-btn:hover .ek-ic--arrow-left { transform: translateX(-3px); }
+.ek-ic-wrap { display: inline-grid; place-items: center; }
+.ek-hero__eyebrow .ek-ic { color: #FFD680; --ic-accent: #FFD680; }
+.ek-proto-banner .ek-ic { color: #FFD680; --ic-accent: #FFD680; vertical-align: -0.25em; }
+
+/* service tiles: each icon takes its tile's colour */
+.ek-shortcut-card__icon { width: 54px; height: 54px; border-radius: 18px; color: var(--glow, var(--color-teal)); --ic-accent: var(--ink-accent, var(--color-ink)); }
+.ek-shortcut-card:nth-child(1) { --ink-accent: #0A6F66; }
+.ek-shortcut-card:nth-child(2) { --ink-accent: #B97800; }
+.ek-shortcut-card:nth-child(3) { --ink-accent: #2563C9; }
+.ek-shortcut-card:nth-child(4) { --ink-accent: #C0392C; }
+:root[data-theme='dark'] .ek-shortcut-card:nth-child(1) { --ink-accent: #7CF5E8; }
+:root[data-theme='dark'] .ek-shortcut-card:nth-child(2) { --ink-accent: #FFD680; }
+:root[data-theme='dark'] .ek-shortcut-card:nth-child(3) { --ink-accent: #9CC8FF; }
+:root[data-theme='dark'] .ek-shortcut-card:nth-child(4) { --ink-accent: #FFA79B; }
+.ek-shortcut-card__icon .ek-ic { transition: transform 260ms cubic-bezier(0.3, 1.6, 0.5, 1); }
+.ek-shortcut-card:hover .ek-shortcut-card__icon .ek-ic { transform: scale(1.12) rotate(-6deg); }
+
+.ek-step__num .ek-ic { vertical-align: middle; }
+.eka-chat__close .ek-ic { color: #fff; }
+.eka-fab__tip .ek-ic { color: var(--color-teal); vertical-align: -0.25em; }

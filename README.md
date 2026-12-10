@@ -149,3 +149,11 @@ node -e "const http=require('http'),fs=require('fs'),path=require('path');const 
 ```
 
 Then open `http://localhost:5173` in your browser.
+
+
+## Smart tools (Smart tools page in the app)
+
+1. **Read my documents** (`POST /api/extract`): reads NIC, birth certificate and passport details from typed text or a photo. A photo is only transcribed by Gemini; every value is then produced by code (NIC number algorithm, passport check digits, labelled-line parsing), so a misread never shows as "Checked". The user reviews and confirms each field; confirmed details are saved in the browser (`localStorage`), never on the server, and pre-fill forms (`POST /api/profile/prefill`).
+2. **Plan my trip** (`GET /api/offices`, `POST /api/trip/plan`): picks the nearest office per errand, finds the best visiting order, checks opening hours, lists transport hints and one merged "bring" list. Office locations, hours and transport are demo data and must be verified.
+
+Sinhala and Tamil wording is a first draft: have native speakers review it before a pilot.
