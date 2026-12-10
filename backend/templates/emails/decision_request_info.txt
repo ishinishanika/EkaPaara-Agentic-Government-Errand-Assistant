@@ -1,0 +1,12 @@
+Hello {first_name},
+
+An officer needs a little more information from you before they can continue.
+
+Service: {service}
+{reference_line}{note_block}
+Please sign in to OnePath, read the officer's message and send the information they asked for.
+
+Open OnePath: {app_url}
+
+This is a prototype. Offices, fees and appointments are simulated.
+Please do not reply to this email; it is sent from an unattended mailbox.

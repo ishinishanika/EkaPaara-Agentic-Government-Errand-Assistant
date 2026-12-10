@@ -6,7 +6,7 @@
 - Errors are short codes per field, so the interface can show them in Sinhala, Tamil or English.
 """
 import base64, hashlib, hmac, json, os, re, secrets, time, unicodedata
-from fastapi import APIRouter, Header, HTTPException
+from fastapi import APIRouter, BackgroundTasks, Header, HTTPException
 from pydantic import BaseModel, Field
 from . import db, extract
 
@@ -98,7 +98,37 @@ def read_token(tok):
         body, sig = tok.split(".")
         if not hmac.compare_digest(_unb64(sig), hmac.new(_secret(), body.encode(), hashlib.sha256).digest()): return None
         p = json.loads(_unb64(body))
+        if p.get("purpose"):          # reset tokens are not session tokens
+            return None
         return p["sub"] if p["exp"] > time.time() else None
+    except Exception:
+        return None
+
+
+# ---- password reset: a signed link that works once and expires ----
+RESET_TTL = 30 * 60
+_reset_sent = {}          # email -> last time a reset email was sent (simple cooldown)
+RESET_COOLDOWN = 60
+
+def _pw_fingerprint(pwhash):
+    return hashlib.sha256(pwhash.encode()).hexdigest()[:20]
+
+def make_reset_token(acct, ttl=RESET_TTL):
+    """Signed link token. Includes a fingerprint of the current password hash, so it stops working once the password changes."""
+    body = _b64(json.dumps({"sub": acct["id"], "purpose": "reset", "fp": _pw_fingerprint(acct["password_hash"]),
+                            "exp": int(time.time()) + ttl}).encode())
+    return body + "." + _b64(hmac.new(_secret(), body.encode(), hashlib.sha256).digest())
+
+def read_reset_token(tok):
+    """The account a valid, unexpired, unused reset token belongs to, or None."""
+    try:
+        body, sig = tok.split(".")
+        if not hmac.compare_digest(_unb64(sig), hmac.new(_secret(), body.encode(), hashlib.sha256).digest()): return None
+        p = json.loads(_unb64(body))
+        if p.get("purpose") != "reset" or p["exp"] <= time.time(): return None
+        acct = account_by_id(p["sub"])
+        if not acct or _pw_fingerprint(acct["password_hash"]) != p["fp"]: return None
+        return acct
     except Exception:
         return None
 
@@ -136,13 +166,29 @@ class Login(BaseModel):
     email: str = Field(default="", max_length=300)
     password: str = Field(default="", max_length=300)
 
+class Forgot(BaseModel):
+    email: str = Field(default="", max_length=300)
+
+class Reset(BaseModel):
+    token: str = Field(default="", max_length=800)
+    password: str = Field(default="", max_length=300)
+
 
 def _errors(errs):
     raise HTTPException(422, {"errors": errs})
 
 
+def _send_account_email(kind, acct_id, link=""):
+    from . import mailer
+    acct = account_by_id(acct_id)
+    if not acct or not acct.get("email"):
+        return
+    msg = mailer.build_account_email(kind, acct.get("full_name", ""), acct["email"], link)
+    result = mailer.send_email(msg)
+    db.audit(None, "email_" + kind + "_" + result, {"account": acct_id})
+
 @router.post("/signup")
-def signup(b: SignUp):
+def signup(b: SignUp, background: BackgroundTasks):
     errs = {}
     name, e = clean_name(b.full_name)
     if e: errs["full_name"] = e
@@ -161,6 +207,7 @@ def signup(b: SignUp):
            "language": b.language if b.language in ("en", "si", "ta") else "en", "created_at": db.now()}
     db.store().insert("accounts", row)
     db.audit(None, "account_created", {"account": row["id"]})
+    background.add_task(_send_account_email, "welcome", row["id"])
     return {"token": make_token(row["id"]), "user": public(row)}
 
 
@@ -180,6 +227,35 @@ def login(b: Login):
     _fail.pop(key, None)
     db.store().update("accounts", {"id": acct["id"]}, {"last_login": db.now()})
     return {"token": make_token(acct["id"]), "user": public(acct)}
+
+
+@router.post("/forgot")
+def forgot(b: Forgot, background: BackgroundTasks):
+    """Always gives the same answer, so people cannot find out which emails have accounts."""
+    import os, time as _t
+    msg = {"ok": True, "message": "If an account exists for that email, a reset link has been sent. Check your inbox and spam folder."}
+    email, _ = clean_email(b.email)
+    if not email: return msg
+    if _t.time() - _reset_sent.get(email, 0) < RESET_COOLDOWN: return msg
+    acct = account_by_email(email)
+    if acct:
+        _reset_sent[email] = _t.time()
+        link = os.getenv("APP_URL", "http://localhost:5173").rstrip("/") + "/reset.html?token=" + make_reset_token(acct)
+        background.add_task(_send_account_email, "password_reset", acct["id"], link)
+    return msg
+
+
+@router.post("/reset")
+def reset(b: Reset):
+    acct = read_reset_token(b.token.strip())
+    if not acct:
+        raise HTTPException(422, {"errors": {"token": "reset_invalid"}})
+    e = check_password(b.password, acct["email"])
+    if e: _errors({"password": e})
+    db.store().update("accounts", {"id": acct["id"]}, {"password_hash": hash_password(b.password)})
+    _fail.pop(acct["email"], None)
+    db.audit(None, "password_reset", {"account": acct["id"]})
+    return {"ok": True}
 
 
 @router.get("/me")

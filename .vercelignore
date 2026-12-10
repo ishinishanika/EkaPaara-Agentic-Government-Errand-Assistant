@@ -1,0 +1,7 @@
+backend
+research_notes
+reports
+README.md
+.env*
+*.zip
+*.db

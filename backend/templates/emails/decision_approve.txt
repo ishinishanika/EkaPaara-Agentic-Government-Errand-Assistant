@@ -1,0 +1,12 @@
+Hello {first_name},
+
+Good news. An officer has approved your request.
+
+Service: {service}
+{reference_line}{note_block}
+You do not need to do anything else for now. Keep this email for your records and follow the visit details in your One-Trip Pass.
+
+Open OnePath: {app_url}
+
+This is a prototype. Offices, fees and appointments are simulated.
+Please do not reply to this email; it is sent from an unattended mailbox.

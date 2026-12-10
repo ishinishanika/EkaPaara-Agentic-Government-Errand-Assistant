@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="A map with three numbered stops joined by a dotted route">
+  <defs>
+    <pattern id="rm-grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M28 0H0V28" fill="none" stroke="#D2E3E1" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="320" height="200" rx="22" fill="#EDF6F5"/>
+  <rect width="320" height="200" rx="22" fill="url(#rm-grid)"/>
+  <!-- roads -->
+  <path d="M-10 150C60 120 90 60 170 70S260 150 330 110" fill="none" stroke="#FFFFFF" stroke-width="16" stroke-linecap="round"/>
+  <path d="M40 -10C70 60 120 90 190 100S280 30 330 20" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"/>
+  <!-- park -->
+  <rect x="222" y="132" width="64" height="44" rx="10" fill="#CFEFEA"/>
+  <!-- route -->
+  <path d="M52 146C92 128 102 84 148 84S206 52 258 46" fill="none" stroke="#FFB627" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 9"/>
+  <!-- stops -->
+  <g>
+    <circle cx="52" cy="146" r="16" fill="#0A6F66" stroke="#FFFFFF" stroke-width="3"/>
+    <text x="52" y="151" text-anchor="middle" font-family="Figtree, Arial, sans-serif" font-size="14" font-weight="800" fill="#FFFFFF">1</text>
+  </g>
+  <g>
+    <circle cx="148" cy="84" r="16" fill="#0A6F66" stroke="#FFFFFF" stroke-width="3"/>
+    <text x="148" y="89" text-anchor="middle" font-family="Figtree, Arial, sans-serif" font-size="14" font-weight="800" fill="#FFFFFF">2</text>
+  </g>
+  <g>
+    <path d="M258 26c-11 0-19 8-19 18 0 13 19 30 19 30s19-17 19-30c0-10-8-18-19-18z" fill="#073B3A"/>
+    <circle cx="258" cy="44" r="6" fill="#FFB627"/>
+  </g>
+</svg>

@@ -1,4 +1,4 @@
-"""Speech-to-text module for EkaPaara voice notes (Sinhala, Tamil, English).
+"""Speech-to-text module for OnePath voice notes (Sinhala, Tamil, English).
 
 Supports:
 - Gemini multimodal audio transcription (GEMINI_API_KEY)

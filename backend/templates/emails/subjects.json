@@ -1,0 +1,13 @@
+{
+  "_help": "Email subjects. {reference} is filled when the request has one.",
+  "approve": "Your OnePath request has been approved",
+  "reject": "Your OnePath request was not approved",
+  "request_info": "OnePath needs more information for your request",
+  "document": "Your OnePath {label}{reference_suffix}",
+  "document_labels": {
+    "pass": "One-Trip Pass",
+    "form": "application summary"
+  },
+  "password_reset": "Reset your OnePath password",
+  "welcome": "Welcome to OnePath"
+}

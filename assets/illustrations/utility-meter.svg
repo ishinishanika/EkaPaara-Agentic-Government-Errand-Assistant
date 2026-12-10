@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="A utility bill beside an electricity meter dial">
+  <defs>
+    <linearGradient id="um-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFD3CC"/>
+      <stop offset="1" stop-color="#FFF4F2"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="200" rx="22" fill="url(#um-bg)"/>
+  <!-- bill -->
+  <path d="M46 30h120v146l-12-8-12 8-12-8-12 8-12-8-12 8-12-8-12 8z" fill="#FFFFFF" stroke="#C0392C" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="62" y="50" width="62" height="7" rx="3.5" fill="#C0392C"/>
+  <rect x="62" y="68" width="88" height="5" rx="2.5" fill="#202A2A" opacity=".35"/>
+  <rect x="62" y="80" width="72" height="5" rx="2.5" fill="#202A2A" opacity=".35"/>
+  <rect x="62" y="92" width="80" height="5" rx="2.5" fill="#202A2A" opacity=".35"/>
+  <rect x="62" y="116" width="88" height="22" rx="6" fill="#FDEBE8"/>
+  <text x="70" y="131" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="700" fill="#C0392C">Rs. 4,820</text>
+  <path d="M62 150h88" stroke="#C0392C" stroke-width="2" stroke-dasharray="4 4"/>
+  <!-- meter -->
+  <rect x="180" y="58" width="112" height="112" rx="22" fill="#202A2A"/>
+  <circle cx="236" cy="108" r="40" fill="#FFFFFF"/>
+  <circle cx="236" cy="108" r="40" fill="none" stroke="#C0392C" stroke-width="5" stroke-dasharray="180 260" transform="rotate(-90 236 108)"/>
+  <g stroke="#202A2A" stroke-width="2" opacity=".5">
+    <path d="M236 70v6M274 108h-6M236 146v-6M198 108h6"/>
+  </g>
+  <path d="M236 108l16-22" stroke="#202A2A" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="236" cy="108" r="5" fill="#C0392C"/>
+  <rect x="200" y="152" width="72" height="10" rx="5" fill="#FFB627"/>
+  <!-- bolt -->
+  <path d="M286 30l-10 18h8l-6 14 14-20h-8z" fill="#FFB627"/>
+</svg>

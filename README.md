@@ -1,6 +1,6 @@
-# EkaPaara-Agentic-Government-Errand-Assistant
+# OnePath-Agentic-Government-Errand-Assistant
 
-**EkaPaara** (*"Done in one visit"* / *"එක ගමනින් වැඩේ ඉවරයි"* / *"ஒரே பயணத்தில் பணி முடியும்"*) is a responsive, multilingual frontend prototype of an agentic assistant designed to help residents in Sri Lanka complete government and university errands in a single, well-prepared visit.
+**OnePath** (*"Done in one visit"* / *"එක ගමනින් වැඩේ ඉවරයි"* / *"ஒரே பயணத்தில் பணி முடியும்"*) is a responsive, multilingual frontend prototype of an agentic assistant designed to help residents in Sri Lanka complete government and university errands in a single, well-prepared visit.
 
 > **Prototype & Simulation Notice:** All government offices, requirement circulars, readability checks, application submissions, fees, and appointment bookings are **simulated locally in the browser**. No backend, authentication, or real government integrations exist, and no personal data or uploaded files leave your device.
 
@@ -33,9 +33,9 @@
 - `Frontend` — Complete runnable frontend prototype (`index.html`, `styles/`, `scripts/`, `favicon.svg`)
 
 ```text
-EkaPaara/
+OnePath/
 ├── index.html             # Document entry, multilingual fonts, and script/style links
-├── favicon.svg            # EkaPaara brand icon
+├── favicon.svg            # OnePath brand icon
 ├── README.md              # Project documentation and run instructions
 ├── styles/
 │   ├── tokens.css         # Color, typography, spacing, radius, shadow, and layout tokens
@@ -97,11 +97,11 @@ Manages the entire single-page application lifecycle:
 ## Screens & Navigation
 
 1. **Home (`home`):**
-   - EkaPaara logo + tagline, visible `සිංහල` / `தமிழ்` / `English` selector, and `+ Start new request` reset button.
+   - OnePath logo + tagline, visible `සිංහල` / `தமிழ்` / `English` selector, and `+ Start new request` reset button.
    - Plain-language prompt (`"What do you need help with?"`), prominent **Speak** voice button, and 4 common service shortcuts (**University transcript**, **Police clearance**, **ID renewal**, **Utility issue**).
    - Recent & active errands list with status badges and quick **Open** / **View pass** actions.
 2. **Active Request (`chat`):**
-   - Prominent chat thread with speaker labels, timestamps, simulated `"EkaPaara is checking…"` working state, quick-reply chips, expandable **View official source (demo)** reference panel, attachment button, and voice button.
+   - Prominent chat thread with speaker labels, timestamps, simulated `"OnePath is checking…"` working state, quick-reply chips, expandable **View official source (demo)** reference panel, attachment button, and voice button.
    - Paired **Your progress** 7-step checklist (side-by-side on desktop; toggled via **Chat** / **Progress** tabs on mobile) where each step expands to show a plain-language explanation.
 3. **One-Trip Pass (`pass`):**
    - Displays a helpful empty state if no pass is generated yet, or the complete visit pass with office name & address, appointment date & time, reference number, decorative QR graphic, interactive checklist, demo instructions & fee, **Save pass (HTML)**, **Print / Save PDF**, and **Back to request**.
@@ -114,11 +114,11 @@ Manages the entire single-page application lifecycle:
 
 ### 1. University Transcript Journey (Core Demo Flow)
 1. Click **University transcript** (or enter *"I need my university transcript for overseas studies"*).
-2. Answer EkaPaara's one-at-a-time questions: choose a university (e.g., **University of Moratuwa**) and graduation year (e.g., **2023**).
+2. Answer OnePath's one-at-a-time questions: choose a university (e.g., **University of Moratuwa**) and graduation year (e.g., **2023**).
 3. Review the requirements and expand **View official source (demo)** (`UOM-EXAM-TR-2026`).
 4. In the document card, select a real local file or test **Use clear sample (NIC / Degree copy)**, then click **Continue with this document →**.
 5. Inspect the **Approval** summary card (**What will happen**, **Information & documents included**, **Who will receive this**, **Known fee & appointment slot**), then choose **Approve & submit (Demo)** (or **Go back & edit**).
-6. View the simulated appointment confirmation (`EP-TR-2026-4819`) and open your **One-Trip Pass**.
+6. View the simulated appointment confirmation (`OP-TR-2026-4819`) and open your **One-Trip Pass**.
 
 ### 2. Recovery & Secondary Flows
 - **Blurry / Unreadable Document:** Click **Test blurry photo ("Please retake")** to preview the **Please retake** warning with lighting/focus tips.
@@ -145,7 +145,7 @@ Open `D:/My Projects/EkaPaara/index.html` directly in any modern desktop or mobi
 From `D:/My Projects/EkaPaara`, run:
 
 ```powershell
-node -e "const http=require('http'),fs=require('fs'),path=require('path');const m={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'application/javascript; charset=utf-8','.svg':'image/svg+xml'};http.createServer((q,s)=>{const u=(q.url==='/'?'/index.html':q.url.split('?')[0]);const f=path.join(process.cwd(),u);fs.readFile(f,(e,d)=>{if(e){s.writeHead(404);s.end('Not found');return;}s.writeHead(200,{'Content-Type':m[path.extname(f)]||'application/octet-stream'});s.end(d);});}).listen(5173,()=>console.log('EkaPaara running at http://localhost:5173'));"
+node -e "const http=require('http'),fs=require('fs'),path=require('path');const m={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'application/javascript; charset=utf-8','.svg':'image/svg+xml'};http.createServer((q,s)=>{const u=(q.url==='/'?'/index.html':q.url.split('?')[0]);const f=path.join(process.cwd(),u);fs.readFile(f,(e,d)=>{if(e){s.writeHead(404);s.end('Not found');return;}s.writeHead(200,{'Content-Type':m[path.extname(f)]||'application/octet-stream'});s.end(d);});}).listen(5173,()=>console.log('OnePath running at http://localhost:5173'));"
 ```
 
 Then open `http://localhost:5173` in your browser.

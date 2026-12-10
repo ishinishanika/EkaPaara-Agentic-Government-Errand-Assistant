@@ -1,6 +1,6 @@
 (function () {
   'use strict';
-  // Thin client for the EkaPaara FastAPI backend. Every call resolves to null when the
+  // Thin client for the OnePath FastAPI backend. Every call resolves to null when the
   // backend is unreachable, so the UI silently falls back to its built-in simulation.
   var params = new URLSearchParams(window.location.search);
   var BASE = (params.get('api') || window.EKAPAARA_API || 'http://localhost:8000').replace(/\/$/, '');
