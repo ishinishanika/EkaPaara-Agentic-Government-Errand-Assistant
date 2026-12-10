@@ -297,8 +297,15 @@
 
   function ensureCase() {
     if (chat.caseId && chat.caseLang === lang()) return Promise.resolve(chat.caseId);
+    if (window.EkaCaseId && !chat.caseId) {
+      chat.caseId = window.EkaCaseId;
+      chat.caseLang = lang();
+      chat.seen = 0;
+      startPolling();
+      return Promise.resolve(chat.caseId);
+    }
     return post('/api/cases', { language: lang() }).then(function (r) {
-      chat.caseId = r.case_id; chat.caseLang = lang(); chat.seen = 0; startPolling(); return r.case_id;
+      chat.caseId = r.case_id; chat.caseLang = lang(); chat.seen = 0; window.EkaCaseId = r.case_id; startPolling(); return r.case_id;
     });
   }
 
@@ -315,7 +322,7 @@
     chat.panel.setAttribute('aria-busy', 'true');
     setBase('thinking');
     ensureCase()
-      .then(function (id) { return post('/api/cases/' + id + '/chat', { text: text, files: files || [] }); })
+      .then(function (id) { return post('/api/cases/' + id + '/chat', { text: text, files: files || [], language: lang() }); })
       .then(function (r) {
         typing.remove();
         addBubble('bot', r.reply);

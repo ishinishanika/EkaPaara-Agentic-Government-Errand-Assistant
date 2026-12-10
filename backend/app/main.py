@@ -4,7 +4,7 @@ from fastapi import Depends, FastAPI, File, Form, Header, HTTPException, Query, 
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
-from . import agent, auth, db, engine, mock_services, smart_routes, speech, tools
+from . import agent, auth, db, engine, knowledge, mock_services, smart_routes, speech, tools
 
 app = FastAPI(title="EkaPaara API", version="0.1.0")
 app.add_middleware(CORSMiddleware, allow_origins=[o.strip() for o in os.getenv("FRONTEND_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173").split(",")],
@@ -20,6 +20,7 @@ class NewCase(BaseModel):
 class ChatIn(BaseModel):
     text: str = ""
     files: list[str] = []
+    language: str = ""
 
 def _need(cid):
     c = db.get_case(cid)
@@ -39,11 +40,21 @@ def new_case(b: NewCase, authorization: str = Header(default="")):
 @app.get("/api/cases/{cid}")
 def get_case(cid: str):
     c = _need(cid)
-    return {**c, "steps": db.steps(cid)}
+    svc = c.get("service")
+    pending = engine._pending_docs(cid, svc) if svc in knowledge.DOCS_REQUIRED else []
+    return {
+        **c,
+        "steps": db.steps(cid),
+        "pending_docs": pending,
+        "latest_documents": db.latest_documents(cid),
+        "proposed_slot": mock_services.best_slot(svc) if svc in knowledge.DOCS_REQUIRED else None,
+    }
 
 @app.post("/api/cases/{cid}/chat")
 def chat(cid: str, b: ChatIn):
-    _need(cid)
+    c = _need(cid)
+    if b.language in ("en", "si", "ta") and b.language != c.get("language"):
+        db.update_case(cid, language=b.language)
     return {"reply": agent.handle(cid, b.text, b.files), "case": get_case(cid)}
 
 @app.post("/api/cases/{cid}/voice")
@@ -83,6 +94,8 @@ async def voice_note(
 class DocIn(BaseModel):
     doc_type: str = "document"
     filename: str = ""
+    image_b64: str = Field(default="", max_length=9_000_000)
+    mime: str = ""
 
 class PrepareIn(BaseModel):
     service: str
@@ -95,8 +108,21 @@ def process(cid: str, b: PrepareIn):
 
 @app.post("/api/cases/{cid}/documents")
 def documents(cid: str, b: DocIn):
-    _need(cid)
-    return tools.run_tool(cid, "validate_document", {"doc_type": b.doc_type, "filename": b.filename})
+    c = _need(cid)
+    svc = c.get("service")
+    doc_type = b.doc_type
+    if doc_type in ("auto", "document", "") and svc in knowledge.DOCS_REQUIRED:
+        pending = engine._pending_docs(cid, svc)
+        if pending:
+            doc_type = pending[0]
+    res = tools.run_tool(cid, "validate_document", {
+        "doc_type": doc_type,
+        "filename": b.filename,
+        "image_b64": b.image_b64,
+        "mime": b.mime,
+    })
+    case_out = get_case(cid)
+    return {**res, "doc_type": doc_type, "pending_docs": case_out["pending_docs"], "case": case_out}
 
 @app.post("/api/cases/{cid}/prepare")
 def prepare(cid: str, b: PrepareIn):
@@ -131,6 +157,18 @@ def pass_png(cid: str):
     png = tools.pass_qr_png(cid)
     if not png: raise HTTPException(404, "pass not issued yet")
     return Response(png, media_type="image/png")
+
+@app.get("/api/cases/{cid}/pass.pdf")
+def pass_pdf(cid: str):
+    pdf = tools.pass_pdf(cid)
+    if not pdf: raise HTTPException(404, "pass not issued yet")
+    return Response(pdf, media_type="application/pdf", headers={"Content-Disposition": f'attachment; filename="EkaPaara-Pass-{cid[:8]}.pdf"'})
+
+@app.get("/api/cases/{cid}/form.pdf")
+def form_pdf(cid: str):
+    pdf = tools.form_pdf(cid)
+    if not pdf: raise HTTPException(404, "application form not prepared yet")
+    return Response(pdf, media_type="application/pdf", headers={"Content-Disposition": f'attachment; filename="EkaPaara-Form-{cid[:8]}.pdf"'})
 
 @app.get("/api/mock/slots/{service}")
 def slots(service: str): return mock_services.slots(service)

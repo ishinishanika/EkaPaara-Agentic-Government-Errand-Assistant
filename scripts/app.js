@@ -259,8 +259,192 @@
     }, 620);
   }
 
+  const BACKEND_SERVICE_INFO = {
+    transcript: {
+      title: { en: 'University Transcript (Overseas)', si: 'විශ්වවිද්‍යාල Transcript (විදේශ)', ta: 'பல்கலைக்கழக Transcript (வெளிநாடு)' },
+      office: 'University Examinations Division (Demo)',
+    },
+    police: {
+      title: { en: 'Police Clearance Certificate', si: 'පොලිස් නිෂ්කාශන වාර්තාව', ta: 'காவல்துறை நற்சான்றிதழ்' },
+      office: 'Police Clearance Division, Colombo 01 (Simulated)',
+    },
+    nic: {
+      title: { en: 'National ID (NIC) Renewal', si: 'ජාතික හැඳුනුම්පත අලුත් කිරීම', ta: 'NIC புதுப்பிப்பு' },
+      office: 'DRP Head Office, Suhurupaya, Battaramulla (Simulated)',
+    },
+    utility: {
+      title: { en: 'Utility Bill Dispute', si: 'උපයෝගිතා බිල්පත් ගැටලුව', ta: 'பயன்பாட்டுக் கட்டண முறையீடு' },
+      office: 'CEB Customer Service Centre (Simulated)',
+    },
+  };
+
+  function mapBackendStepStatus(step) {
+    if (!step) return 'pending';
+    if (step.status === 'done') return 'done';
+    if (step.status === 'needs_approval') return 'approval';
+    if (step.status === 'running') {
+      if (step.name === 'documents' && step.result && step.result.ok === false) return 'attention';
+      return 'in_progress';
+    }
+    return 'pending';
+  }
+
+  function stopCaseEvents() {
+    if (state.eventSource) {
+      try { state.eventSource.close(); } catch (e) {}
+      state.eventSource = null;
+    }
+  }
+
+  function startCaseEvents() {
+    if (!state.session.backendCaseId || !Api.subscribeEvents) return;
+    if (state.eventSource && state.eventSourceCaseId === state.session.backendCaseId) return;
+    stopCaseEvents();
+    state.eventSourceCaseId = state.session.backendCaseId;
+    state.eventSource = Api.subscribeEvents(state.session, function (caseObj) {
+      if (!caseObj || caseObj.id !== state.session.backendCaseId) return;
+      syncSessionFromBackend(caseObj);
+      render();
+    });
+  }
+
+  function buildApprovalSummary(caseObj) {
+    const svc = caseObj.service || state.session.serviceId || 'transcript';
+    const slots = (caseObj.data && caseObj.data.wf && caseObj.data.wf.slots) || {};
+    const form = (caseObj.data && caseObj.data.form) || slots;
+    const uni = slots.university || state.session.university || 'University of Moratuwa';
+    const officeInfo = svc === 'transcript' ? D.getOfficeInfo(uni) : null;
+    const svcMeta = BACKEND_SERVICE_INFO[svc] || BACKEND_SERVICE_INFO.transcript;
+    const recipient = officeInfo ? officeInfo.officeName : svcMeta.office;
+    const slot = caseObj.proposed_slot;
+    const parts = [];
+    if (window.EkaTools && window.EkaTools.applicantLine && window.EkaTools.applicantLine()) {
+      parts.push('Applicant: ' + window.EkaTools.applicantLine());
+    }
+    Object.keys(form).forEach(function (k) {
+      if (k !== 'service' && form[k]) parts.push(k.replace(/_/g, ' ') + ': ' + form[k]);
+    });
+    if (state.session.documentState && state.session.documentState.fileName) {
+      parts.push('Attached document: ' + state.session.documentState.fileName);
+    }
+    return {
+      approved: caseObj.status === 'ready' || caseObj.status === 'approved',
+      whatHappens: 'Submit your simulated ' + (svcMeta.title[state.lang] || svcMeta.title.en) + ' request and reserve a counter visit.',
+      infoIncluded: parts.join(' • ') || 'Application details prepared from your chat.',
+      recipient: recipient,
+      feeAndSlot: (officeInfo ? officeInfo.fee + ' • ' : '') + 'Proposed slot: ' + (slot ? formatSlot(slot) : 'Earliest Saturday slot'),
+    };
+  }
+
+  function buildPassFromBackend(caseObj) {
+    const p = caseObj && caseObj.data && caseObj.data.pass;
+    if (!p) return null;
+    const slots = (caseObj.data && caseObj.data.wf && caseObj.data.wf.slots) || {};
+    const uni = slots.university || state.session.university || 'University of Moratuwa';
+    const officeInfo = caseObj.service === 'transcript' ? D.getOfficeInfo(uni) : null;
+    const whenParts = String(p.when || '').split(' ');
+    const refNo = p.reference || (caseObj.data && caseObj.data.submission && caseObj.data.submission.reference) || 'EP-PASS';
+    const checklist = (p.bring || []).map(function (item) {
+      return String(item).replace(/_/g, ' ').replace(/\b\w/g, function (m) { return m.toUpperCase(); });
+    });
+    return {
+      referenceNumber: refNo,
+      officeName: p.office || (officeInfo ? officeInfo.officeName : 'Government Office'),
+      officeAddress: officeInfo ? officeInfo.address : 'See appointment details',
+      appointmentDate: whenParts[0] || p.when || '',
+      appointmentTime: whenParts[1] || p.counter || '',
+      backendQrUrl: Api.passQrUrl(state.session),
+      backendPassPdfUrl: Api.passPdfUrl ? Api.passPdfUrl(state.session) : null,
+      backendFormPdfUrl: Api.formPdfUrl ? Api.formPdfUrl(state.session) : null,
+      feeNote: officeInfo ? officeInfo.fee + ' (pay at counter — demo)' : 'See official fee guide at counter',
+      instructions: 'Arrive 15 minutes before your slot and present reference ' + refNo + ' at ' + (p.counter || 'the counter') + '.',
+      checklist: checklist.length ? checklist : ['Original NIC or Passport', 'One-Trip Pass (' + refNo + ')'],
+    };
+  }
+
+  function syncSessionFromBackend(caseObj) {
+    if (!caseObj) return;
+    state.session.backendMode = true;
+    if (caseObj.service) {
+      state.session.serviceId = caseObj.service;
+      const meta = BACKEND_SERVICE_INFO[caseObj.service];
+      if (meta) {
+        state.session.title = meta.title;
+        state.session.office = meta.office;
+      }
+    }
+    const wf = (caseObj.data && caseObj.data.wf) || {};
+    const slots = wf.slots || {};
+    if (slots.university) {
+      state.session.university = slots.university;
+      state.session.office = D.getOfficeInfo(slots.university).officeName;
+    }
+    if (slots.graduation_year) state.session.gradYear = slots.graduation_year;
+    state.session.pendingDocs = caseObj.pending_docs || [];
+
+    const byName = {};
+    (caseObj.steps || []).forEach(function (s) { byName[s.name] = mapBackendStepStatus(s); });
+    if (Object.keys(byName).length) {
+      state.session.steps = D.createInitialSteps(byName);
+      const active = state.session.steps.find(function (s) { return s.status !== 'done' && s.status !== 'pending'; });
+      if (active) state.session.expandedSteps = { [active.key]: true };
+    }
+
+    if (caseObj.status === 'awaiting_approval') {
+      state.session.stage = D.TRANSCRIPT_STAGES.AWAITING_APPROVAL;
+      state.session.approvalState = buildApprovalSummary(caseObj);
+    } else if (caseObj.status === 'ready') {
+      state.session.stage = D.TRANSCRIPT_STAGES.COMPLETED;
+      if (state.session.approvalState) state.session.approvalState.approved = true;
+      const builtPass = buildPassFromBackend(caseObj);
+      if (builtPass) {
+        state.session.passData = builtPass;
+        state.recentRequests = [
+          {
+            id: state.session.id,
+            serviceId: state.session.serviceId,
+            title: state.session.title,
+            office: state.session.office,
+            updatedLabel: 'Just now',
+            statusBadge: 'done',
+            hasPass: true,
+            passData: builtPass,
+          },
+        ].concat(state.recentRequests.filter(function (r) { return r.id !== state.session.id; }));
+      }
+    } else if (wf.requirements_shown) {
+      state.session.stage = D.TRANSCRIPT_STAGES.REQUIREMENTS_SHOWN;
+    }
+  }
+
+  function backendQuickReplies(caseObj) {
+    if (!caseObj) return [];
+    if (caseObj.status === 'awaiting_approval') return ['YES', 'NO'];
+    if (caseObj.status === 'ready') return [];
+    const svc = caseObj.service;
+    const slots = (caseObj.data && caseObj.data.wf && caseObj.data.wf.slots) || {};
+    if (!svc) {
+      return [
+        'I need my university transcript for overseas studies',
+        'Police clearance certificate',
+        'Renew my National ID (NIC)',
+      ];
+    }
+    if (svc === 'transcript') {
+      if (!slots.university) return D.UNIVERSITIES;
+      if (!slots.graduation_year) return D.GRADUATION_YEARS;
+    } else if (svc === 'police' && !slots.purpose) {
+      return ['Overseas visa', 'Migration', 'Employment'];
+    } else if (svc === 'nic' && !slots.reason) {
+      return ['Renewal', 'Lost card replacement'];
+    }
+    return [];
+  }
+
   function resetSession(targetView) {
     if (state.workingTimer) clearTimeout(state.workingTimer);
+    stopCaseEvents();
+    window.EkaCaseId = null;
     state.isWorking = false;
     state.workingSteps = [];
     state.session = createFreshSession(state.lang);
@@ -271,6 +455,29 @@
     state.mobileTab = 'chat';
     state.currentView = targetView || 'home';
     render();
+  }
+
+  function pushBackendReply(replyText, caseObj) {
+    syncSessionFromBackend(caseObj);
+    startCaseEvents();
+    const wf = (caseObj && caseObj.data && caseObj.data.wf) || {};
+    const pendingDocs = (caseObj && caseObj.pending_docs) || [];
+    let widget = null;
+    if (caseObj && caseObj.status === 'awaiting_approval') {
+      widget = 'approval_card';
+    } else if (caseObj && caseObj.status === 'ready') {
+      widget = 'pass_ready';
+    } else if (wf.requirements_shown && pendingDocs.length > 0) {
+      widget = 'document_upload';
+    }
+    state.session.quickReplies = backendQuickReplies(caseObj);
+    state.session.messages.push({
+      id: nextMsgId(),
+      sender: 'assistant',
+      time: nowTimeLabel(),
+      text: replyText,
+      widget: widget,
+    });
   }
 
   function processUserMessage(rawText, forceFreshTranscript) {
@@ -284,6 +491,42 @@
       text: text,
     };
 
+    if (forceFreshTranscript) {
+      stopCaseEvents();
+      window.EkaCaseId = null;
+      state.session = createFreshSession(state.lang);
+      state.session.messages = [userMsg];
+    } else {
+      if (!state.session.backendCaseId) stopCaseEvents();
+      state.session.messages.push(userMsg);
+    }
+    state.session.quickReplies = [];
+
+    if (Api && Api.chat) {
+      if (state.workingTimer) clearTimeout(state.workingTimer);
+      state.isWorking = true;
+      state.workingSteps = ['Consulting EkaPaara agent…'];
+      render();
+      Api.chat(state.session, state.lang, text, []).then(function (res) {
+        state.isWorking = false;
+        state.workingSteps = [];
+        if (res && res.reply && res.case) {
+          pushBackendReply(res.reply, res.case);
+          render();
+          return;
+        }
+        // Backend offline -> fall back to built-in local simulation
+        state.session.messages.pop();
+        runLocalSimulation(text, userMsg, forceFreshTranscript);
+      });
+      return;
+    }
+
+    state.session.messages.pop();
+    runLocalSimulation(text, userMsg, forceFreshTranscript);
+  }
+
+  function runLocalSimulation(text, userMsg, forceFreshTranscript) {
     if (forceFreshTranscript) {
       state.session = createFreshSession(state.lang);
     }
@@ -579,35 +822,59 @@
     }
 
     const previewUrl = file.type.startsWith('image/') ? URL.createObjectURL(file) : null;
-    Api.validateDoc(state.session, state.lang, file.name).then(function (res) {
-      const ok = !res || res.ok; // no backend -> built-in simulated check passes
-      state.session.documentState = {
-        fileName: file.name,
-        fileSizeLabel: sizeLabel,
-        status: ok ? 'readable' : 'retake',
-        previewUrl: previewUrl,
-        confirmed: false,
-        backendReason: res && !res.ok ? res.reason : null,
-      };
-      state.session.steps = D.createInitialSteps({
-        understand: 'done',
-        requirements: 'done',
-        documents: ok ? 'in_progress' : 'attention',
+    const nextDocType = (state.session.pendingDocs && state.session.pendingDocs[0]) || 'auto';
+
+    function runDocCheck(payload) {
+      Api.validateDoc(state.session, state.lang, payload, nextDocType).then(function (res) {
+        const ok = !res || res.ok; // no backend -> built-in simulated check passes
+        if (res && res.case) syncSessionFromBackend(res.case);
+        startCaseEvents();
+        state.session.documentState = {
+          fileName: file.name,
+          fileSizeLabel: sizeLabel,
+          status: ok ? 'readable' : 'retake',
+          previewUrl: previewUrl,
+          confirmed: false,
+          backendReason: res && res.reason ? res.reason : null,
+        };
+        if (!res || !res.case) {
+          state.session.steps = D.createInitialSteps({
+            understand: 'done',
+            requirements: 'done',
+            documents: ok ? 'in_progress' : 'attention',
+          });
+        }
+        state.session.expandedSteps = { documents: true };
+        render();
       });
-      state.session.expandedSteps = { documents: true };
-      render();
-    });
+    }
+
+    if (file.type.startsWith('image/') && typeof FileReader !== 'undefined') {
+      const reader = new FileReader();
+      reader.onload = function () {
+        const dataUrl = String(reader.result || '');
+        const b64 = dataUrl.indexOf(',') >= 0 ? dataUrl.slice(dataUrl.indexOf(',') + 1) : '';
+        runDocCheck({ filename: file.name, image_b64: b64, mime: file.type });
+      };
+      reader.onerror = function () { runDocCheck(file.name); };
+      reader.readAsDataURL(file);
+    } else {
+      runDocCheck(file.name);
+    }
   }
 
   function handleTrySampleDoc(mode) {
     if (mode === 'error') return applySampleDoc(mode);
     const name = mode === 'readable' ? 'Degree_Certificate_Sample.png' : 'Blurry_NIC_Photo_Sample.jpg';
-    Api.validateDoc(state.session, state.lang, name).then(function (res) {
-      applySampleDoc(res ? (res.ok ? 'readable' : 'retake') : mode);
+    const nextDocType = (state.session.pendingDocs && state.session.pendingDocs[0]) || 'auto';
+    Api.validateDoc(state.session, state.lang, name, nextDocType).then(function (res) {
+      if (res && res.case) syncSessionFromBackend(res.case);
+      startCaseEvents();
+      applySampleDoc(res ? (res.ok ? 'readable' : 'retake') : mode, res && res.reason);
     });
   }
 
-  function applySampleDoc(mode) {
+  function applySampleDoc(mode, backendReason) {
     if (mode === 'readable') {
       state.session.documentState = {
         fileName: 'Degree_Certificate_Sample.png',
@@ -615,6 +882,7 @@
         status: 'readable',
         previewUrl: makeSampleSvgUrl('DEGREE CERTIFICATE', false),
         confirmed: false,
+        backendReason: backendReason || null,
       };
       state.session.steps = D.createInitialSteps({
         understand: 'done',
@@ -755,6 +1023,8 @@
       appointmentDate: slotText ? slotText[0] + ', ' + slotText[1] : 'Tuesday, 15 Dec 2026',
       appointmentTime: slotText ? slotText[2] : '9:30 AM – 10:00 AM',
       backendQrUrl: Api.passQrUrl(state.session),
+      backendPassPdfUrl: Api.passPdfUrl ? Api.passPdfUrl(state.session) : null,
+      backendFormPdfUrl: Api.formPdfUrl ? Api.formPdfUrl(state.session) : null,
       feeNote: office.fee + ' (pay at university shroff counter — demo)',
       instructions:
         'Arrive 15 minutes before your slot and present reference ' +
@@ -928,11 +1198,25 @@
             state.speechStatus = 'idle';
             state.speechModalOpen = false;
             const spoken = res.data.transcript.trim();
+            if (res.data.language && ['en', 'si', 'ta'].indexOf(res.data.language) >= 0) {
+              state.lang = res.data.language;
+              document.documentElement.lang = state.lang;
+            }
             if (state.speechTarget === 'home') {
               state.currentView = 'chat';
               state.mobileTab = 'chat';
             }
-            processUserMessage(spoken, false);
+            if (res.data.reply && res.data.case) {
+              state.session.messages.push({
+                id: nextMsgId(),
+                sender: 'user',
+                time: nowTimeLabel(),
+                text: spoken,
+              });
+              pushBackendReply(res.data.reply, res.data.case);
+            } else {
+              processUserMessage(spoken, false);
+            }
           } else {
             state.speechStatus = 'error';
             state.speechErrorMsg = (res && res.error) || 'Backend offline or STT key not configured. Choose a sample phrase below.';
@@ -1316,7 +1600,7 @@
 
       h('section', { 'aria-labelledby': 'more-heading' }, [
         h('h2', { id: 'more-heading', style: { fontSize: 'var(--text-lg)', marginBottom: 'var(--space-3)' } }, window.EkaTools.strings(state.lang).moreTitle),
-        h('div', { className: 'tl-more' }, ['docs', 'office'].map(function (k) {
+        h('div', { className: 'tl-more' }, ['docs', 'office', 'lang'].map(function (k) {
           const tt = window.EkaTools.strings(state.lang);
           return h('button', { type: 'button', className: 'tl-more__card', onClick: function () { window.EkaTools.setTab(k); state.currentView = 'tools'; render(); } }, [
             h('span', { className: 'tl-more__ic', 'aria-hidden': 'true' }, [window.EkaIcons.el({ docs: 'scan', office: 'map', lang: 'translate' }[k], 24)]),
@@ -1391,11 +1675,13 @@
         : isRetake
           ? tr.documents.retakeTitle
           : tr.documents.errorTitle;
-      const reason = isReadable
-        ? tr.documents.readableReason
-        : isRetake
-          ? tr.documents.retakeReason
-          : tr.documents.errorReason;
+      const reason = doc.backendReason
+        ? doc.backendReason
+        : isReadable
+          ? tr.documents.readableReason
+          : isRetake
+            ? tr.documents.retakeReason
+            : tr.documents.errorReason;
 
       previewEl = h('div', { className: 'ek-doc-preview' }, [
         doc.previewUrl
@@ -1438,8 +1724,14 @@
 
     return h('div', { className: 'ek-doc-box' }, [
       h('div', null, [
-        h('strong', { style: { fontSize: 'var(--text-sm)' } }, tr.documents.heading),
-        h('p', { style: { margin: '0.2rem 0 0', fontSize: 'var(--text-xs)', color: 'var(--color-slate)' } }, tr.documents.hint),
+        h('strong', { style: { fontSize: 'var(--text-sm)' } },
+          state.session.pendingDocs && state.session.pendingDocs.length
+            ? tr.documents.heading + ' (' + state.session.pendingDocs[0].replace(/_/g, ' ') + ')'
+            : tr.documents.heading),
+        h('p', { style: { margin: '0.2rem 0 0', fontSize: 'var(--text-xs)', color: 'var(--color-slate)' } },
+          state.session.pendingDocs && state.session.pendingDocs.length > 1
+            ? 'Still needed: ' + state.session.pendingDocs.map(function (d) { return d.replace(/_/g, ' '); }).join(', ') + '. ' + tr.documents.hint
+            : tr.documents.hint),
       ]),
       fileInput,
       previewEl,
@@ -2101,11 +2393,35 @@
             ),
 
           h('div', { className: 'no-print', style: { display: 'flex', flexWrap: 'wrap', gap: 'var(--space-3)' } }, [
+            passData.backendPassPdfUrl &&
+              h(
+                'a',
+                {
+                  href: passData.backendPassPdfUrl,
+                  target: '_blank',
+                  rel: 'noopener noreferrer',
+                  className: 'ek-btn ek-btn--primary',
+                  style: { textDecoration: 'none' },
+                },
+                'Download Pass (PDF)'
+              ),
+            passData.backendFormPdfUrl &&
+              h(
+                'a',
+                {
+                  href: passData.backendFormPdfUrl,
+                  target: '_blank',
+                  rel: 'noopener noreferrer',
+                  className: 'ek-btn ek-btn--soft',
+                  style: { textDecoration: 'none' },
+                },
+                'Application Summary (PDF)'
+              ),
             h(
               'button',
               {
                 type: 'button',
-                className: 'ek-btn ek-btn--primary',
+                className: passData.backendPassPdfUrl ? 'ek-btn ek-btn--secondary' : 'ek-btn ek-btn--primary',
                 onClick: function () {
                   downloadPassHtml(passData);
                 },
