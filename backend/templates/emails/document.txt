@@ -1,0 +1,8 @@
+Hello {first_name},
+
+Your {label} for {service} is attached to this email as a PDF.
+
+{reference_line}Keep this document with you on the day of your visit. Bring the original papers listed in it.
+
+This is a prototype. Offices, fees and appointments are simulated.
+Please do not reply to this email; it is sent from an unattended mailbox.

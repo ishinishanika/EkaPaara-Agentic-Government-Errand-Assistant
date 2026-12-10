@@ -1,0 +1,12 @@
+Hello {first_name},
+
+Welcome to OnePath. Your account is ready.
+
+With OnePath you can describe a government or university errand in your own words, check your documents, and get a One-Trip Pass for one prepared visit. We will email you when an officer reviews your request.
+
+Open OnePath: {app_url}
+
+If you did not create this account, please reply to say so, or use "Forgot password" to secure it.
+
+This is a prototype. Offices, fees and appointments are simulated.
+Please do not reply to this email; it is sent from an unattended mailbox.

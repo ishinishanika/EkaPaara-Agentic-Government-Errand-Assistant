@@ -19,6 +19,6 @@ def best_slot(service):
     return next((s for s in all_slots if date.fromisoformat(s["date"]).weekday() == 5), all_slots[0])
 
 def submit_application(case_id, service, form):
-    ref = f"EP-{service[:2].upper()}-{date.today().year}-{abs(hash(case_id)) % 9000 + 1000}"
+    ref = f"OP-{service[:2].upper()}-{date.today().year}-{abs(hash(case_id)) % 9000 + 1000}"
     db.audit(case_id, "mock_submit", {"ref": ref})
     return {"reference": ref, "status": "received"}

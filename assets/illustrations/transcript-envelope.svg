@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="A sealed transcript envelope under a graduation cap">
+  <defs>
+    <linearGradient id="te-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#CFEFEA"/>
+      <stop offset="1" stop-color="#E1F3F1"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="200" rx="22" fill="url(#te-bg)"/>
+  <!-- envelope -->
+  <rect x="76" y="86" width="168" height="100" rx="8" fill="#FFFFFF" stroke="#0A6F66" stroke-width="2.5"/>
+  <path d="M76 94l84 54 84-54" fill="none" stroke="#0A6F66" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- seal -->
+  <circle cx="160" cy="138" r="15" fill="#FFB627"/>
+  <circle cx="160" cy="138" r="9" fill="none" stroke="#B97800" stroke-width="2" stroke-dasharray="3 3"/>
+  <!-- cap -->
+  <path d="M160 34l86 28-86 28-86-28z" fill="#073B3A"/>
+  <path d="M104 62v24c0 8 26 16 56 16s56-8 56-16V62l-56 18z" fill="#0A6F66"/>
+  <path d="M246 62v34" stroke="#FFB627" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="246" cy="100" r="6" fill="#FFB627"/>
+  <!-- sparkles -->
+  <path d="M42 46l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#FFB627"/>
+  <path d="M286 150l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#0A6F66"/>
+</svg>

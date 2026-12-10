@@ -70,7 +70,7 @@
       headers: Object.assign({ 'X-Admin-Token': S.token }, opts.body ? { 'Content-Type': 'application/json' } : {}),
       body: opts.body ? JSON.stringify(opts.body) : undefined
     }).then(function (r) {
-      if (r.status === 401) { signOut('That token was not accepted. Check ADMIN_TOKEN in backend/.env.'); throw new Error('auth'); }
+      if (r.status === 401) { signOut('That access code was not accepted. Check it for typos and try again.'); throw new Error('auth'); }
       return r.json().catch(function () { return {}; }).then(function (j) {
         if (!r.ok) { var e = new Error(typeof j.detail === 'string' ? j.detail : 'Request failed (' + r.status + ')'); e.status = r.status; throw e; }
         return j;
@@ -106,7 +106,7 @@
     var rings = el('div', 'ax-rings'); rings.setAttribute('aria-hidden', 'true');
     art.append(rings);
     var copy = el('div', 'ax-login__copy');
-    copy.append(logo(), el('h1', '', 'EkaPaara Officer Console'), el('p', '', 'Review citizen errands, check documents and reply in one place.'));
+    copy.append(logo(), el('h1', '', 'OnePath Officer Console'), el('p', '', 'Review citizen errands, check documents and reply in one place.'));
     var pts = el('ul', 'ax-login__pts');
     ['Every request in one queue', 'Documents and progress at a glance', 'Replies reach the citizen straight away'].forEach(function (t) { var li = el('li'); li.append(ic('check', 16), document.createTextNode(t)); pts.append(li); });
     copy.append(pts); art.append(copy);
@@ -114,8 +114,11 @@
     var box = el('form', 'ax-login__form');
     var top = el('div', 'ax-login__top'); top.append(themeBtn()); box.append(top);
     var lk = el('div', 'ax-login__ic'); lk.append(ic('shield', 30));
-    box.append(lk, el('h2', '', 'Officer sign-in'), el('p', 'ax-muted', 'Enter the admin token from backend/.env (ADMIN_TOKEN). It stays in this browser tab only.'));
-    var f = el('label', 'ad-field', 'Admin token'), inp = el('input'); inp.type = 'password'; inp.autocomplete = 'off'; inp.required = true; f.append(inp);
+    box.append(lk, el('h2', '', 'Officer sign-in'), el('p', 'ax-muted', 'Enter the officer access code your administrator gave you. It is kept only in this browser tab and is cleared when you close it.'));
+    var f = el('label', 'ad-field', 'Officer access code'), inp = el('input'); inp.type = 'password'; inp.autocomplete = 'off'; inp.required = true; inp.placeholder = 'Paste or type your code';
+    var wrapIn = el('div', 'ax-codebox'), eye = el('button', 'ax-codeeye', 'Show'); eye.type = 'button'; eye.setAttribute('aria-label', 'Show access code');
+    eye.onclick = function () { var show = inp.type === 'password'; inp.type = show ? 'text' : 'password'; eye.textContent = show ? 'Hide' : 'Show'; eye.setAttribute('aria-label', show ? 'Hide access code' : 'Show access code'); };
+    wrapIn.append(inp, eye); f.append(wrapIn);
     var err = el('p', 'ad-err', message || ''); err.setAttribute('role', 'alert');
     var go = el('button', 'ek-btn ek-btn--primary ek-btn--lg', 'Sign in'); go.type = 'submit'; go.style.width = '100%';
     box.append(f, err, go, el('p', 'ax-fine', 'Authorised officers only. Actions are recorded in the audit log.'));
@@ -155,7 +158,7 @@
   function sidebar() {
     var side = el('aside', 'ax-side');
     var brand = el('div', 'ax-brand'); brand.append(logo());
-    var bt = el('div'); bt.append(el('strong', '', 'EkaPaara'), el('span', '', 'Officer Console')); brand.append(bt);
+    var bt = el('div'); bt.append(el('strong', '', 'OnePath'), el('span', '', 'Officer Console')); brand.append(bt);
     var nav = el('nav', 'ax-nav'); nav.setAttribute('aria-label', 'Sections');
     function item(view, label, icon, badge) {
       var b = el('button', 'ax-nav__b'); b.type = 'button'; b.setAttribute('aria-current', S.view === view ? 'page' : 'false');
@@ -267,6 +270,7 @@
   function overview() {
     var wrap = el('div', 'ax-page'), op = pendingSorted()[0], n = count('pending'), replies = S.rows.filter(function (r) { return r.awaiting_officer; }).length;
     wrap.append(head(greeting() + ', Officer', new Date().toLocaleDateString([], { weekday: 'long', day: 'numeric', month: 'long' }) + (n || replies ? ' · ' + [n ? n + ' to review' : '', replies ? replies + ' citizen repl' + (replies === 1 ? 'y' : 'ies') : ''].filter(Boolean).join(' · ') : ' · nothing waiting'), refreshBtn()));
+    if (op) wrap.append(reviewBanner(op));
     var k = el('div', 'ax-kpis');
     k.append(
       kpi('pending', 'Needs review', n, op ? 'Oldest waiting ' + span(op.created_at) : 'Queue is clear', 'hourglass', 'amber'),
@@ -326,10 +330,75 @@
   function section(title) { var s = el('section', 'ad-sec'), h = el('h3', 'ad-h'); if (SEC_IC[title]) h.append(ic(SEC_IC[title], 18)); h.append(title); s.append(h); return s; }
   function fact(label, value, tone) { var f = el('div', 'ax-fact' + (tone ? ' ax-fact--' + tone : '')); f.append(el('span', '', label), el('b', '', value)); return f; }
 
+  // Plain-language "what do I do now?" for the open request
+  // Email the approved documents (PDF) to the signed-in citizen
+  function docBox(d) {
+    var box = el('section', 'ax-send');
+    box.append(el('h3', '', 'Send documents to the citizen'));
+    var hasEmail = !!(d.applicant && d.applicant.email);
+    var ok = d.review === 'approved' && hasEmail;
+    var hint = ok ? 'Email a PDF to ' + d.applicant.email + '. Each email is recorded in the audit log.'
+      : d.review !== 'approved' ? 'Approve the request first. Documents can be sent after approval.'
+      : 'This is a guest request with no email address, so documents cannot be emailed.';
+    box.append(el('p', 'ax-muted', hint));
+    var acts = el('div', 'ad-actions'), err = el('p', 'ad-err');
+    err.setAttribute('role', 'alert');
+    [['pass', 'One-Trip Pass (PDF)', 'mail'], ['form', 'Application summary (PDF)', 'file']].forEach(function (x) {
+      var b = el('button', 'ek-btn ek-btn--soft');
+      b.type = 'button';
+      b.append(ic(x[2], 18), document.createTextNode(x[1]));
+      b.disabled = !ok;
+      b.onclick = function () {
+        b.disabled = true; err.textContent = '';
+        api('/api/admin/requests/' + encodeURIComponent(d.case_id) + '/send-document', { method: 'POST', body: { document: x[0] } })
+          .then(function () { toast('Emailed to ' + d.applicant.email); })
+          .catch(function (e) { if (e.message !== 'auth') err.textContent = e.message; })
+          .then(function () { b.disabled = !ok; });
+      };
+      acts.append(b);
+    });
+    box.append(acts, err);
+    return box;
+  }
+
+  function nextStep(d) {
+    if (!d.submitted) return { tone: 'todo', icon: 'clock', title: 'Waiting for the citizen', text: 'They have not submitted this request yet, so there is nothing to decide.' };
+    if (d.awaiting_officer) return { tone: 'attention', icon: 'ask', title: 'The citizen replied', text: 'Read their new message in the conversation below, then decide.', action: 'Go to decision' };
+    if (d.review === 'pending') return { tone: 'attention', icon: 'ask', title: 'Needs your decision', text: 'Check the documents and the officer checklist, then approve, ask for more information or reject.', action: 'Go to decision' };
+    if (d.review === 'info_requested') return { tone: 'todo', icon: 'clock', title: 'Waiting for the citizen', text: 'You asked for more information. The citizen has been told what to send.' };
+    if (d.review === 'approved') return { tone: 'done', icon: 'approve', title: 'Approved', text: 'The citizen has been told the request is approved.' };
+    if (d.review === 'rejected') return { tone: 'done', icon: 'reject', title: 'Rejected', text: 'The citizen has been told, with your reason.' };
+    return { tone: 'todo', icon: 'clock', title: 'Draft', text: 'The citizen is still working on this request.' };
+  }
+  function nextCard(d) {
+    var n = nextStep(d), c = el('section', 'ax-next ax-next--' + n.tone), body = el('div', 'ax-next__b');
+    c.setAttribute('role', 'status');
+    c.append(ic(n.icon, 22));
+    body.append(el('strong', '', n.title), el('span', 'ax-muted', n.text));
+    c.append(body);
+    if (n.action) {
+      var go = el('button', 'ek-btn ek-btn--primary ek-btn--sm', n.action); go.type = 'button';
+      go.onclick = function () { var r = document.querySelector('#ax-detail .ax-reply'); if (r) r.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+      c.append(go);
+    }
+    return c;
+  }
+
+  function reviewBanner(op) {
+    var b = el('section', 'ax-banner');
+    b.append(ic('ask', 22));
+    var t = el('div'); t.append(el('strong', '', 'Next: review the oldest request'), el('span', 'ax-muted', svcName(op.service) + ' · waiting ' + span(op.created_at)));
+    var go = el('button', 'ek-btn ek-btn--primary ek-btn--sm', 'Review now'); go.type = 'button';
+    go.onclick = function () { S.view = SERVICE[op.service] ? op.service : 'all'; S.filter = 'all'; S.sel = op.case_id; S.detail = null; drawAll(); select(op.case_id); };
+    b.append(t, go);
+    return b;
+  }
+
   function detailPanel() {
     var p = el('section', 'ax-detail'); p.id = 'ax-detail'; p.setAttribute('aria-live', 'polite');
     var d = S.detail;
-    if (!d) { var em = el('div', 'ax-pick'); em.append(ic('inbox', 52), el('strong', '', 'Select a request'), el('span', 'ax-muted', 'Its documents, conversation and reply options appear here.')); p.append(em); return p; }
+    if (!d && S.sel) { var ld = el('div', 'ax-pick'); ld.append(ic('clock', 44), el('strong', '', 'Loading this request…'), el('span', 'ax-muted', 'One moment while we fetch the details.')); p.append(ld); return p; }
+    if (!d) { var em = el('div', 'ax-pick'); em.append(ic('inbox', 52), el('strong', '', 'Select a request'), el('span', 'ax-muted', 'Pick a request on the left to see its documents, conversation and decision buttons.')); p.append(em); return p; }
 
     var top = el('div', 'ax-dhead'), i = el('span', 'ax-dhead__ic'); i.append(ic(svcIcon(d.service), 30));
     var tt = el('div', 'ax-dhead__t'); tt.append(el('h2', '', svcName(d.service)));
@@ -341,6 +410,7 @@
       ref.append(cp);
     }
     tt.append(ref); top.append(i, tt); p.append(top);
+    p.append(nextCard(d));
 
     var facts = el('div', 'ax-facts');
     facts.append(
@@ -396,7 +466,7 @@
       });
       hs.append(ul); p.append(hs);
     }
-    p.append(chatPanel(d), replyBox(d)); return p;
+    p.append(chatPanel(d), replyBox(d), docBox(d)); return p;
   }
 
   // ---------- chat with the citizen ----------
@@ -527,6 +597,16 @@
 
   function start() {
     drawAll(); startChatPoll(); clearInterval(S.timer);
+    if (!S.keysBound) {
+      S.keysBound = true;
+      document.addEventListener('keydown', function (e) {
+        var tag = (document.activeElement && document.activeElement.tagName) || '';
+        if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(tag)) {
+          var s = document.querySelector('.ax-search');
+          if (s) { e.preventDefault(); s.focus(); }
+        }
+      });
+    }
     S.timer = setInterval(function () {
       if (document.hidden) return;
       load().then(function () {

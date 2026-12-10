@@ -1,0 +1,12 @@
+Hello {first_name},
+
+An officer could not approve your request.
+
+Service: {service}
+{reference_line}{note_block}
+Please read the officer's note above. You can sign in to OnePath to correct the request and send it again.
+
+Open OnePath: {app_url}
+
+This is a prototype. Offices, fees and appointments are simulated.
+Please do not reply to this email; it is sent from an unattended mailbox.

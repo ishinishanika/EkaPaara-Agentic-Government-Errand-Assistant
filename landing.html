@@ -1,0 +1,728 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="OnePath turns a Sri Lankan government errand into one prepared trip. Describe what you need in English, Sinhala or Tamil, check your documents, approve, and get a One-Trip Pass."
+    />
+    <meta property="og:title" content="OnePath · Done in one visit" />
+    <meta property="og:description" content="One prepared trip for government and university errands in Sri Lanka. Prototype with simulated services." />
+    <meta property="og:image" content="assets/images/village-street.jpg" />
+    <meta name="theme-color" content="#073B3A" />
+    <title>OnePath · Done in one visit</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&family=Noto+Sans+Sinhala:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles/landing.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="progress" aria-hidden="true"></div>
+
+    <header class="nav" id="top">
+      <div class="nav__pill">
+        <a class="brand" href="landing.html" aria-label="OnePath home">
+          <img src="favicon.svg" alt="" width="36" height="36" />
+          <span>OnePath</span>
+        </a>
+        <nav class="nav__links" id="nav-links" aria-label="Main">
+          <a href="#how">How it works</a>
+          <a href="#services">Services</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#tools">Smart tools</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+        <div class="nav__actions">
+          <a class="btn btn--sun btn--sm magnet nav__cta" href="index.html">Start an errand</a>
+          <button type="button" class="nav__toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- Hero -->
+      <section class="hero" id="hero">
+        <div class="hero__spot" aria-hidden="true"></div>
+        <div class="hero__scene" aria-hidden="true">
+          <img class="parallax" data-depth="0.04" src="assets/images/village-street.jpg" alt="" />
+        </div>
+        <span class="float float--a" aria-hidden="true"></span>
+        <span class="float float--b" aria-hidden="true"></span>
+        <span class="float float--c" aria-hidden="true"></span>
+
+        <div class="wrap hero__grid">
+          <div class="hero__copy reveal">
+            <p class="eyebrow">
+              <span class="dot" aria-hidden="true"></span>
+              Plain-language errand guide · English · සිංහල · தமிழ்
+            </p>
+            <h1 class="split">
+              <span class="w" style="--i:0">Done</span>
+              <span class="w" style="--i:1">in</span>
+              <span class="w hl" style="--i:2">one</span>
+              <span class="w hl" style="--i:3">visit.</span>
+            </h1>
+            <p class="lede">
+              Tell us what you need, in your own words. OnePath works out what to bring, checks your
+              documents, fills the forms, and sends nothing until you approve.
+            </p>
+            <div class="prompt" aria-hidden="true">
+              <span class="prompt__icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z" stroke="currentColor" stroke-width="2"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              </span>
+              <span class="prompt__text"><span id="typed">I need my university transcript for overseas study</span><span class="caret"></span></span>
+            </div>
+            <div class="cta-row">
+              <a class="btn btn--sun btn--lg magnet" href="index.html">
+                Start my errand
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+              <a class="btn btn--ghost btn--lg magnet" href="#how">See how it works</a>
+            </div>
+            <ul class="hero__proof" aria-label="Key promises">
+              <li>Nothing is sent without your YES</li>
+              <li>Official requirements, with sources</li>
+              <li>Works in three languages</li>
+            </ul>
+          </div>
+
+          <div class="hero__art">
+            <div class="tilt pass-wrap reveal" data-tilt>
+              <div class="pass">
+                <div class="pass__head">
+                  <span class="pass__brand">OnePath</span>
+                  <span class="pass__tag">One-Trip Pass</span>
+                </div>
+                <div class="pass__office">
+                  <span class="pass__label">Office</span>
+                  <strong>University Registrar</strong>
+                </div>
+                <div class="pass__row">
+                  <div><span class="pass__label">When</span><strong>Sat 12 Dec</strong><small>09:40 · Counter 4</small></div>
+                  <div><span class="pass__label">Reference</span><strong>OP-TR-2026-····</strong><small>Submitted</small></div>
+                </div>
+                <ul class="pass__checks">
+                  <li class="ok"><i></i>NIC copy</li>
+                  <li class="ok"><i></i>Fee receipt</li>
+                  <li class="ok"><i></i>Application printout</li>
+                </ul>
+                <div class="pass__route" aria-hidden="true">
+                  <svg viewBox="0 0 260 40" preserveAspectRatio="none">
+                    <path class="route-bg" d="M6 30 C60 30 70 8 120 12 S190 34 254 10" />
+                    <path class="route-fg" d="M6 30 C60 30 70 8 120 12 S190 34 254 10" />
+                  </svg>
+                </div>
+                <img class="stamp" src="assets/images/approval-stamp.jpg" alt="" width="84" height="84" />
+              </div>
+            </div>
+
+            <img class="mini mini--chat tilt" data-tilt data-tilt-strength="10" src="assets/images/phone-chat-b.jpg" alt="" width="170" />
+            <img class="mini mini--nic tilt" data-tilt data-tilt-strength="10" src="assets/illustrations/nic-card.svg" alt="" width="150" height="94" />
+
+            <div class="badge badge--a">Approved by you</div>
+            <div class="badge badge--b">Rules decide each step</div>
+          </div>
+        </div>
+        <svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 40 C240 90 480 0 720 40 S1200 90 1440 30 L1440 80 L0 80Z" />
+        </svg>
+      </section>
+
+      <!-- Promise band with before / after photo -->
+      <section class="band">
+        <div class="wrap band__grid">
+          <div class="reveal">
+            <h2>Most errands take three trips, because one paper is missing.</h2>
+          </div>
+          <div class="reveal">
+            <p>
+              People arrive without the right document, the wrong form, or no idea which office handles it.
+              OnePath checks everything before you travel, so you go once.
+            </p>
+          </div>
+        </div>
+        <div class="wrap">
+          <figure class="before-after reveal tilt" data-tilt data-tilt-strength="3">
+            <img src="assets/images/counter-split-a.jpg" alt="Left: a crowded government counter with a long queue. Right: a calm counter where a person walks out with a document." loading="lazy" />
+            <figcaption>
+              <span class="ba-tag ba-tag--before">Before: the queue</span>
+              <span class="ba-tag ba-tag--after">After: one trip</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- How it works -->
+      <section class="section" id="how">
+        <div class="wrap">
+          <header class="section__head reveal">
+            <p class="eyebrow eyebrow--teal">How it works</p>
+            <h2>From a question to a pass in four steps</h2>
+          </header>
+
+          <ol class="steps reveal">
+            <li class="step reveal tilt" data-tilt data-tilt-strength="6">
+              <span class="step__num">1</span>
+              <div class="step__icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none"><path d="M8 12h32v20H20l-8 6v-6H8z" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M16 20h16M16 25h10" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+              </div>
+              <h3>Say what you need</h3>
+              <p>Type or speak in English, Sinhala or Tamil. “I need my transcript for overseas study” is enough.</p>
+            </li>
+            <li class="step reveal tilt" data-tilt data-tilt-strength="6">
+              <span class="step__num">2</span>
+              <div class="step__icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none"><rect x="10" y="6" width="28" height="36" rx="4" stroke="currentColor" stroke-width="2.6"/><path d="M17 17l4 4 8-8M17 31h14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <h3>Check your papers</h3>
+              <p>Upload a photo or PDF. Each file is checked for readability, and you see exactly what is still missing.</p>
+            </li>
+            <li class="step reveal tilt" data-tilt data-tilt-strength="6">
+              <span class="step__num">3</span>
+              <div class="step__icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="17" stroke="currentColor" stroke-width="2.6"/><path d="M16 25l6 6 11-13" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <h3>You approve</h3>
+              <p>Review the summary: what will be sent, to whom, and the fee and slot. Only your YES submits it.</p>
+            </li>
+            <li class="step reveal tilt" data-tilt data-tilt-strength="6">
+              <span class="step__num">4</span>
+              <div class="step__icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none"><rect x="6" y="12" width="36" height="24" rx="4" stroke="currentColor" stroke-width="2.6"/><path d="M16 12v24" stroke="currentColor" stroke-width="2.4" stroke-dasharray="3 3"/><path d="M24 20h12M24 26h8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+              </div>
+              <h3>Go once</h3>
+              <p>Get a One-Trip Pass with the office, time, reference number and checklist. Save it or print it.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Services -->
+      <section class="section section--tint" id="services">
+        <div class="wrap">
+          <header class="section__head reveal">
+            <p class="eyebrow eyebrow--teal">Services</p>
+            <h2>Errands we can prepare for you</h2>
+            <p class="muted">Hover a card to see what it looks like. Demo services are simulated.</p>
+          </header>
+
+          <div class="services">
+            <a class="svc reveal" href="index.html" style="--tile:#CFEFEA;--ink:#0A6F66">
+              <div class="svc__media"><img src="assets/illustrations/transcript-envelope.svg" alt="" loading="lazy" /></div>
+              <div class="svc__body">
+                <h3>University transcript</h3>
+                <p>Sealed transcripts for study or work abroad, from your university’s registrar.</p>
+                <span class="svc__go">Start →</span>
+              </div>
+            </a>
+            <a class="svc reveal" href="index.html" style="--tile:#FFE3A6;--ink:#B97800">
+              <div class="svc__media"><img src="assets/illustrations/police-passport.svg" alt="" loading="lazy" /></div>
+              <div class="svc__body">
+                <h3>Police clearance</h3>
+                <p>For visas, migration or a job abroad. We check the purpose and the papers it needs.</p>
+                <span class="svc__go">Start →</span>
+              </div>
+            </a>
+            <a class="svc reveal" href="index.html" style="--tile:#CDE3FF;--ink:#2563C9">
+              <div class="svc__media"><img src="assets/images/id-passport-a.jpg" alt="An identity card and passport with check marks under a magnifying glass" loading="lazy" /></div>
+              <div class="svc__body">
+                <h3>ID card renewal</h3>
+                <p>Renew or replace your National Identity Card, with the birth certificate and photos it needs.</p>
+                <span class="svc__go">Start →</span>
+              </div>
+            </a>
+            <a class="svc reveal" href="index.html" style="--tile:#FFD3CC;--ink:#C0392C">
+              <div class="svc__media"><img src="assets/illustrations/utility-meter.svg" alt="" loading="lazy" /></div>
+              <div class="svc__body">
+                <h3>Utility bill dispute</h3>
+                <p>Question an electricity or water bill. Gather the account number, bills and meter photo.</p>
+                <span class="svc__go">Start →</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Photo strip -->
+      <section class="section gallery-sec" id="gallery">
+        <div class="wrap">
+          <header class="section__head reveal">
+            <p class="eyebrow eyebrow--teal">A day at the counter, reimagined</p>
+            <h2>Less queuing. More of your day back.</h2>
+          </header>
+        </div>
+        <div class="slideshow reveal" role="region" aria-roledescription="carousel" aria-label="Scenes from an OnePath errand">
+          <div class="slides" id="slides">
+          <figure class="shot" role="listitem">
+            <img src="assets/images/phone-chat-a.jpg" alt="A hand holding a phone with a chat assistant and a checklist in Sinhala and Tamil" loading="lazy" />
+            <figcaption><b>Ask in your words</b><span>Chat in Sinhala, Tamil or English</span></figcaption>
+          </figure>
+          <figure class="shot" role="listitem">
+            <img src="assets/images/id-passport-b.jpg" alt="A passport and an identity card with check marks under a magnifying glass" loading="lazy" />
+            <figcaption><b>Check once</b><span>Every value is verified before you travel</span></figcaption>
+          </figure>
+          <figure class="shot" role="listitem">
+            <img src="assets/images/miniature-map.jpg" alt="A miniature map of three government offices joined by a dotted route" loading="lazy" />
+            <figcaption><b>Plan one route</b><span>Stops, order and opening hours</span></figcaption>
+          </figure>
+          <figure class="shot" role="listitem">
+            <img src="assets/images/approval-stamp.jpg" alt="A hand stamping an APPROVED mark on an application form" loading="lazy" />
+            <figcaption><b>Approve with one tap</b><span>Nothing goes out until you say YES</span></figcaption>
+          </figure>
+          <figure class="shot" role="listitem">
+            <img src="assets/images/people-pass-b.jpg" alt="A smiling woman showing an identity card to an older man outside an office" loading="lazy" />
+            <figcaption><b>Bring the right papers</b><span>A checklist you can take with you</span></figcaption>
+          </figure>
+          <figure class="shot" role="listitem">
+            <img src="assets/images/village-street.jpg" alt="A village street leading to a government office with a clock tower" loading="lazy" />
+            <figcaption><b>Your local office</b><span>Find the right office near you</span></figcaption>
+          </figure>
+          </div>
+          <div class="ss-controls">
+            <button type="button" class="ss-btn ss-prev" aria-label="Previous scenes">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="ss-dots"></div>
+            <button type="button" class="ss-btn ss-next" aria-label="Next scenes">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Smart tools -->
+      <section class="section" id="tools">
+        <div class="wrap tools">
+          <div class="tools__copy reveal">
+            <p class="eyebrow eyebrow--teal">Smart tools</p>
+            <h2>Read your documents once. Plan the whole trip.</h2>
+            <ul class="check-list">
+              <li><strong>Read my documents.</strong> Pull details from an NIC, birth certificate or passport. Every value is checked by code, and you confirm before anything is saved.</li>
+              <li><strong>Plan my trip.</strong> Nearest offices on a map, the best visiting order, opening hours, and one combined “bring” list.</li>
+              <li><strong>Explain official text.</strong> Paste a notice or circular and get the hard words explained, with a plain-language version in English, Sinhala or Tamil. Known instructions use checked translations, and every fee, date and number must stay exactly as written.</li>
+            </ul>
+          </div>
+          <div class="tools__art reveal">
+            <figure class="map-card tilt" data-tilt data-tilt-strength="4">
+              <img src="assets/images/miniature-map.jpg" alt="Miniature map with three numbered government offices and a dotted route" loading="lazy" />
+              <span class="chip">Route: 3 stops · visit at 10:15</span>
+            </figure>
+            <article class="term-card tilt reveal" data-tilt data-tilt-strength="5" aria-label="Example: Explain official text">
+              <p class="term-card__src">“Submit a certified copy and a Grama Niladhari certificate.”</p>
+              <div class="term-card__head">
+                <span class="term-card__label">Hard word explained</span>
+                <strong class="term-card__word">Certified copy</strong>
+              </div>
+              <div class="term-card__lang" role="tablist" aria-label="Language of explanation">
+                <button type="button" role="tab" aria-selected="true" class="on" data-lang="en" lang="en">English</button>
+                <button type="button" role="tab" aria-selected="false" data-lang="si" lang="si">සිංහල</button>
+                <button type="button" role="tab" aria-selected="false" data-lang="ta" lang="ta">தமிழ்</button>
+              </div>
+              <p class="term-card__expl" id="term-expl" lang="en" aria-live="polite">A photocopy that an authorised person has checked against the original and then signed or stamped.</p>
+            </article>
+            <div class="doc-card tilt reveal" data-tilt data-tilt-strength="5">
+              <div class="doc-card__row"><span class="tick">✓</span> NIC number <em>checked</em></div>
+              <div class="doc-card__row"><span class="tick">✓</span> Date of birth <em>worked out from NIC</em></div>
+              <div class="doc-card__row"><span class="tick tick--warn">!</span> Address <em>please check</em></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Languages -->
+      <section class="section section--deep">
+        <div class="wrap">
+          <header class="section__head section__head--light reveal">
+            <p class="eyebrow">Your language</p>
+            <h2>Ask in the language you think in</h2>
+          </header>
+          <figure class="lang-photo reveal tilt" data-tilt data-tilt-strength="3">
+            <img src="assets/images/phone-chat-b.jpg" alt="A phone showing greetings in Sinhala and Tamil with an approve button" loading="lazy" />
+          </figure>
+          <div class="langs">
+            <blockquote class="lang reveal tilt" data-tilt data-tilt-strength="5" lang="si">
+              <span class="lang__tag">සිංහල</span>
+              <p>“මට විශ්වවිද්‍යාල transcript එකක් ඕන.”</p>
+            </blockquote>
+            <blockquote class="lang reveal tilt" data-tilt data-tilt-strength="5" lang="ta">
+              <span class="lang__tag">தமிழ்</span>
+              <p>“எனக்கு பல்கலைக்கழக மதிப்பெண் பட்டியல் வேண்டும்.”</p>
+            </blockquote>
+            <blockquote class="lang reveal tilt" data-tilt data-tilt-strength="5" lang="en">
+              <span class="lang__tag">English</span>
+              <p>“I need my police clearance for a visa.”</p>
+            </blockquote>
+          </div>
+          <p class="fine reveal">Sinhala and Tamil wording is a first draft and is being reviewed by native speakers.</p>
+        </div>
+      </section>
+
+      <!-- Officers -->
+      <section class="section">
+        <div class="wrap officer">
+          <div class="officer__copy reveal">
+            <p class="eyebrow eyebrow--teal">For officers</p>
+            <h2>One queue. Clear reasons. A reply in seconds.</h2>
+            <p>
+              The officer console shows every request, its documents and progress. Officers approve, ask for more
+              information, or flag one document, and the citizen sees it straight away.
+            </p>
+            <a class="btn btn--ink magnet" href="admin.html">Open the officer console</a>
+          </div>
+          <div class="officer__art reveal">
+            <figure class="officer__photo tilt" data-tilt data-tilt-strength="3">
+              <img src="assets/images/officer-laptop-tea.jpg" alt="A laptop showing a dashboard beside a cup of tea and a rubber stamp" loading="lazy" />
+            </figure>
+            <div class="queue tilt reveal" data-tilt data-tilt-strength="4">
+              <div class="queue__row"><span class="q-ic">T</span><div><strong>University transcript</strong><small>Ref OP-TR-2026-3304</small></div><span class="q-pill q-pill--amber">Needs review</span></div>
+              <div class="queue__row"><span class="q-ic">P</span><div><strong>Police clearance</strong><small>Citizen replied</small></div><span class="q-pill q-pill--blue">Reply</span></div>
+              <div class="queue__row"><span class="q-ic">N</span><div><strong>ID card renewal</strong><small>Approved</small></div><span class="q-pill q-pill--green">Approved</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="section section--tint" id="faq">
+        <div class="wrap faq">
+          <header class="section__head reveal">
+            <p class="eyebrow eyebrow--teal">Questions</p>
+            <h2>Good to know</h2>
+          </header>
+          <div class="faq__list reveal">
+            <details>
+              <summary>Does OnePath submit anything without asking me?</summary>
+              <p>No. Nothing is submitted until you review the summary and reply YES, or tap Approve. Replying NO goes back so you can change something.</p>
+            </details>
+            <details>
+              <summary>Do I need an AI key to use it?</summary>
+              <p>No. Rules decide every step, so the assistant works without one. An optional language model only helps read free text and photos.</p>
+            </details>
+            <details>
+              <summary>Where is my data kept?</summary>
+              <p>Saved details stay in your browser. Uploaded photos are used to read the text and are not kept. Officers see your request only through the officer console.</p>
+            </details>
+            <details>
+              <summary>Are the offices, fees and slots real?</summary>
+              <p>Not yet. This is a prototype: offices, circulars, fees, appointment slots and government connectors are simulated. Do not use it for real applications.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- Final CTA -->
+      <section class="cta">
+        <div class="wrap cta__box reveal">
+          <div class="cta__art" aria-hidden="true">
+            <svg viewBox="0 0 120 120" fill="none">
+              <circle cx="60" cy="60" r="54" stroke="rgba(255,255,255,.22)" stroke-width="2" stroke-dasharray="4 8"/>
+              <circle cx="60" cy="60" r="38" fill="#FFB627"/>
+              <path d="M44 62l10 10 22-24" stroke="#073B3A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            <h2>Your next errand can be done in one trip.</h2>
+            <p>Start with a single sentence. We will take it from there.</p>
+          </div>
+          <a class="btn btn--sun btn--lg magnet" href="index.html">Start my errand</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer__inner">
+        <div class="brand brand--light">
+          <img src="favicon.svg" alt="" width="30" height="30" />
+          <span>OnePath</span>
+        </div>
+        <p>Prototype with simulated services. Done in one visit · එක ගමනින් වැඩේ ඉවරයි · ஒரே பயணத்தில் பணி முடியும்</p>
+        <nav aria-label="Footer">
+          <a href="index.html">Citizen app</a>
+          <a href="admin.html">Officer console</a>
+          <a href="#top">Back to top</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+        document.documentElement.classList.add('js');
+
+        // 1. Reveal on scroll
+        var els = document.querySelectorAll('.reveal');
+        if ('IntersectionObserver' in window) {
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (en) {
+              if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+            });
+          }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+          els.forEach(function (e, i) { e.style.transitionDelay = (i % 4) * 70 + 'ms'; io.observe(e); });
+        } else {
+          els.forEach(function (e) { e.classList.add('is-in'); });
+        }
+
+        // 0. Explain official text card: switch the explanation language
+        (function () {
+          var card = document.querySelector('.term-card');
+          if (!card) return;
+          var out = document.getElementById('term-expl');
+          var copy = {
+            en: 'A photocopy that an authorised person has checked against the original and then signed or stamped.',
+            si: 'මුල් පිටපත සමඟ සසඳා බලා බලයලත් අයෙකු අත්සන් කළ හෝ මුද්‍රා තැබූ ඡායා පිටපතකි.',
+            ta: 'அசல் ஆவணத்துடன் ஒப்பிட்டு, அதிகாரம் பெற்ற ஒருவர் கையொப்பமிட்ட அல்லது முத்திரையிட்ட நகல்.'
+          };
+          var tabs = card.querySelectorAll('[role="tab"]');
+          Array.prototype.forEach.call(tabs, function (t) {
+            t.addEventListener('click', function () {
+              var l = t.getAttribute('data-lang');
+              Array.prototype.forEach.call(tabs, function (x) {
+                var on = x === t;
+                x.setAttribute('aria-selected', String(on));
+                x.classList.toggle('on', on);
+              });
+              out.lang = l;
+              out.textContent = copy[l];
+            });
+          });
+        })();
+
+        // 1a. Floating nav: hides on scroll down, returns on scroll up,
+        // highlights the section in view, and opens a menu on phones
+        (function () {
+          var nav = document.querySelector('.nav');
+          var toggle = nav.querySelector('.nav__toggle');
+          var links = Array.prototype.slice.call(nav.querySelectorAll('.nav__links a'));
+          var lastY = window.scrollY;
+
+          window.addEventListener('scroll', function () {
+            var y = window.scrollY;
+            if (!nav.classList.contains('is-open')) {
+              if (y > lastY && y > 240) nav.classList.add('is-hidden');
+              else if (y < lastY) nav.classList.remove('is-hidden');
+            }
+            lastY = y;
+          }, { passive: true });
+
+          function setOpen(open) {
+            nav.classList.toggle('is-open', open);
+            nav.classList.remove('is-hidden');
+            toggle.setAttribute('aria-expanded', String(open));
+            toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+          }
+          toggle.addEventListener('click', function () { setOpen(!nav.classList.contains('is-open')); });
+          links.forEach(function (a) { a.addEventListener('click', function () { setOpen(false); }); });
+          document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && nav.classList.contains('is-open')) { setOpen(false); toggle.focus(); }
+          });
+
+          if ('IntersectionObserver' in window) {
+            var map = {};
+            links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+            var secIo = new IntersectionObserver(function (entries) {
+              entries.forEach(function (en) {
+                if (en.isIntersecting && map[en.target.id]) {
+                  links.forEach(function (a) { a.removeAttribute('aria-current'); });
+                  map[en.target.id].setAttribute('aria-current', 'true');
+                }
+              });
+            }, { rootMargin: '-45% 0px -50% 0px' });
+            Object.keys(map).forEach(function (id) {
+              var s = document.getElementById(id);
+              if (s) secIo.observe(s);
+            });
+          }
+        })();
+
+        // 1b. Scroll progress bar and header shadow (always on)
+        var bar = document.querySelector('.progress');
+        var nav = document.querySelector('.nav');
+        function onScroll() {
+          var max = document.documentElement.scrollHeight - window.innerHeight;
+          var p = max > 0 ? window.scrollY / max : 0;
+          if (bar) bar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+          if (nav) nav.classList.toggle('is-scrolled', window.scrollY > 8);
+        }
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+
+        // 1d. Photo slideshow: loops, autoplays, pauses on hover or focus,
+        // with arrows, dots, keyboard and swipe. Autoplay is off for reduced motion.
+        (function () {
+          var show = document.querySelector('.slideshow');
+          if (!show) return;
+          var track = document.getElementById('slides');
+          var slides = Array.prototype.slice.call(track.querySelectorAll('.shot'));
+          var prev = show.querySelector('.ss-prev');
+          var next = show.querySelector('.ss-next');
+          var dotsBox = show.querySelector('.ss-dots');
+          var index = 0, timer = null, paused = false;
+
+          function perView() { return window.innerWidth >= 960 ? 2 : 1; }
+          function pages() { return Math.max(1, slides.length - perView() + 1); }
+
+          function buildDots() {
+            dotsBox.textContent = '';
+            for (var i = 0; i < pages(); i++) {
+              var b = document.createElement('button');
+              b.type = 'button';
+              b.className = 'ss-dot';
+              b.setAttribute('aria-label', 'Show scenes ' + (i + 1));
+              b.setAttribute('data-k', String(i));
+              dotsBox.appendChild(b);
+            }
+          }
+
+          function go(i, instant) {
+            var n = pages();
+            index = ((i % n) + n) % n;
+            var x = slides[index].offsetLeft - slides[0].offsetLeft;
+            track.style.transition = instant ? 'none' : '';
+            track.style.transform = 'translate3d(' + (-x) + 'px,0,0)';
+            Array.prototype.forEach.call(dotsBox.children, function (d, k) {
+              d.setAttribute('aria-current', k === index ? 'true' : 'false');
+            });
+          }
+
+          function layout() {
+            var pv = perView();
+            var gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+            slides.forEach(function (s) {
+              s.style.flex = '0 0 calc((100% - ' + (gap * (pv - 1)) + 'px) / ' + pv + ')';
+            });
+            buildDots();
+            go(Math.min(index, pages() - 1), true);
+          }
+
+          var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          function stop() { if (timer) { clearInterval(timer); timer = null; } }
+          function start() {
+            stop();
+            if (!reduce) timer = setInterval(function () { if (!paused && !document.hidden) go(index + 1); }, 1800);
+          }
+          function step(d) { go(index + d); start(); }
+
+          prev.addEventListener('click', function () { step(-1); });
+          next.addEventListener('click', function () { step(1); });
+          dotsBox.addEventListener('click', function (e) {
+            var k = e.target.getAttribute && e.target.getAttribute('data-k');
+            if (k !== null) { go(parseInt(k, 10)); start(); }
+          });
+          show.addEventListener('keydown', function (e) {
+            if (e.key === 'ArrowRight') step(1);
+            if (e.key === 'ArrowLeft') step(-1);
+          });
+          show.addEventListener('mouseenter', function () { paused = true; });
+          show.addEventListener('mouseleave', function () { paused = false; });
+          show.addEventListener('focusin', function () { paused = true; });
+          show.addEventListener('focusout', function () { paused = false; });
+
+          var sx = null;
+          track.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+          track.addEventListener('touchend', function (e) {
+            if (sx === null) return;
+            var dx = e.changedTouches[0].clientX - sx;
+            if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1);
+            sx = null;
+          }, { passive: true });
+
+          var rt = null;
+          window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(layout, 150); });
+          layout();
+          start();
+        })();
+
+        // 1c. Typing prompt in the hero: cycles through example errands
+        var typed = document.getElementById('typed');
+        var examples = [
+          'I need my university transcript for overseas study',
+          'Renew my National Identity Card',
+          'Police clearance for a visa',
+          'My electricity bill looks too high'
+        ];
+        if (typed && !reduce) {
+          var ex = 0, pos = 0, deleting = false;
+          (function tick() {
+            var word = examples[ex];
+            if (!deleting) {
+              pos++;
+              typed.textContent = word.slice(0, pos);
+              if (pos === word.length) { deleting = true; return setTimeout(tick, 1800); }
+              return setTimeout(tick, 55);
+            }
+            pos--;
+            typed.textContent = word.slice(0, pos);
+            if (pos === 0) { deleting = false; ex = (ex + 1) % examples.length; return setTimeout(tick, 400); }
+            setTimeout(tick, 22);
+          })();
+        }
+
+        if (reduce || !fine) return; // touch and reduced-motion users get the static page
+
+        // 2. Spotlight in the hero follows the cursor
+        var hero = document.getElementById('hero');
+        hero.addEventListener('pointermove', function (e) {
+          var r = hero.getBoundingClientRect();
+          hero.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+          hero.style.setProperty('--my', (e.clientY - r.top) + 'px');
+        });
+
+        // 3. Parallax on the hero scene and floating shapes
+        var layers = document.querySelectorAll('.parallax');
+        var floats = document.querySelectorAll('.float');
+        hero.addEventListener('pointermove', function (e) {
+          var r = hero.getBoundingClientRect();
+          var x = (e.clientX - r.left) / r.width - 0.5;
+          var y = (e.clientY - r.top) / r.height - 0.5;
+          layers.forEach(function (l) {
+            var d = parseFloat(l.getAttribute('data-depth')) || 0.04;
+            l.style.transform = 'translate3d(' + (-x * 100 * d) + 'px,' + (-y * 100 * d) + 'px,0) scale(1.06)';
+          });
+          floats.forEach(function (f, i) {
+            var k = (i + 1) * 14;
+            f.style.transform = 'translate3d(' + (x * k) + 'px,' + (y * k) + 'px,0)';
+          });
+        });
+
+        // 4. 3D tilt with glare on any element with data-tilt
+        document.querySelectorAll('[data-tilt]').forEach(function (card) {
+          var max = parseFloat(card.getAttribute('data-tilt-strength')) || 8;
+          var raf = 0;
+          card.addEventListener('pointermove', function (e) {
+            if (raf) return;
+            raf = requestAnimationFrame(function () {
+              raf = 0;
+              var r = card.getBoundingClientRect();
+              var px = (e.clientX - r.left) / r.width;
+              var py = (e.clientY - r.top) / r.height;
+              card.style.transform = 'perspective(900px) rotateX(' + ((0.5 - py) * max).toFixed(2) + 'deg) rotateY(' + ((px - 0.5) * max).toFixed(2) + 'deg) translateZ(0)';
+              card.style.setProperty('--gx', (px * 100).toFixed(1) + '%');
+              card.style.setProperty('--gy', (py * 100).toFixed(1) + '%');
+            });
+          });
+          card.addEventListener('pointerleave', function () { card.style.transform = ''; });
+        });
+
+        // 5. Magnetic buttons
+        document.querySelectorAll('.magnet').forEach(function (b) {
+          b.addEventListener('pointermove', function (e) {
+            var r = b.getBoundingClientRect();
+            var x = e.clientX - (r.left + r.width / 2);
+            var y = e.clientY - (r.top + r.height / 2);
+            b.style.transform = 'translate(' + (x * 0.18).toFixed(1) + 'px,' + (y * 0.25).toFixed(1) + 'px)';
+          });
+          b.addEventListener('pointerleave', function () { b.style.transform = ''; });
+        });
+      })();
+    </script>
+  </body>
+</html>

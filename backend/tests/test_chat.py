@@ -51,3 +51,26 @@ def test_citizen_message_limit(monkeypatch):
     for _ in range(100):
         assert c.post(f"/api/cases/{cid}/thread", json={"body": "hi"}).status_code == 200
     assert c.post(f"/api/cases/{cid}/thread", json={"body": "one more"}).status_code == 429
+
+
+def test_officer_decision_is_sent_to_citizen_as_a_message(monkeypatch):
+    from tests.test_flow import _submitted_case
+    _admin(monkeypatch)
+    cid = _submitted_case()
+    r = c.post(f"/api/admin/requests/{cid}/respond", headers=H, json={"action": "approve", "note": "All documents are clear."})
+    assert r.status_code == 200
+    msgs = c.get(f"/api/cases/{cid}/thread").json()["messages"]
+    last = msgs[-1]
+    assert last["sender"] == "officer" and last["kind"] == "chat"
+    assert "approved your request" in last["body"] and "All documents are clear." in last["body"]
+
+
+def test_reject_and_request_info_also_message_the_citizen(monkeypatch):
+    from tests.test_flow import _submitted_case
+    _admin(monkeypatch)
+    cid = _submitted_case()
+    c.post(f"/api/admin/requests/{cid}/respond", headers=H, json={"action": "request_info", "note": "Please upload a clearer NIC."})
+    c.post(f"/api/admin/requests/{cid}/respond", headers=H, json={"action": "reject", "note": "Photo is too dark."})
+    bodies = [m["body"] for m in c.get(f"/api/cases/{cid}/thread").json()["messages"]]
+    assert any("needs a little more information" in b and "Please upload a clearer NIC." in b for b in bodies)
+    assert any("could not approve" in b and "Photo is too dark." in b for b in bodies)

@@ -33,7 +33,7 @@
         si: 'නව රාජ්‍ය සේවා ඉල්ලීම',
         ta: 'புதிய அரச சேவை கோரிக்கை',
       },
-      office: 'EkaPaara Guided Assistant (Demo)',
+      office: 'OnePath Guided Assistant (Demo)',
       stage: D.TRANSCRIPT_STAGES.IDLE,
       university: '',
       gradYear: '',
@@ -343,7 +343,7 @@
     const uni = slots.university || state.session.university || 'University of Moratuwa';
     const officeInfo = caseObj.service === 'transcript' ? D.getOfficeInfo(uni) : null;
     const whenParts = String(p.when || '').split(' ');
-    const refNo = p.reference || (caseObj.data && caseObj.data.submission && caseObj.data.submission.reference) || 'EP-PASS';
+    const refNo = p.reference || (caseObj.data && caseObj.data.submission && caseObj.data.submission.reference) || 'OP-PASS';
     const checklist = (p.bring || []).map(function (item) {
       return String(item).replace(/_/g, ' ').replace(/\b\w/g, function (m) { return m.toUpperCase(); });
     });
@@ -505,7 +505,7 @@
     if (Api && Api.chat) {
       if (state.workingTimer) clearTimeout(state.workingTimer);
       state.isWorking = true;
-      state.workingSteps = ['Consulting EkaPaara agent…'];
+      state.workingSteps = ['Consulting OnePath agent…'];
       render();
       Api.chat(state.session, state.lang, text, []).then(function (res) {
         state.isWorking = false;
@@ -1013,7 +1013,7 @@
     const year = state.session.gradYear || '2023';
     const office = D.getOfficeInfo(uni);
     const slot = res && res.slot && res.slot.date ? res.slot : null;
-    const refNo = (res && res.submission && res.submission.reference) || 'EP-TR-2026-4819';
+    const refNo = (res && res.submission && res.submission.reference) || 'OP-TR-2026-4819';
     const slotText = slot ? formatSlot(slot).split(', ') : null; // [weekday, "15 Dec 2026", "time – time"]
 
     const newPassData = {
@@ -1319,13 +1319,13 @@
 
     const html =
       '<!doctype html><html lang="en"><head><meta charset="utf-8"/>' +
-      '<title>EkaPaara One-Trip Pass - ' + passData.referenceNumber + '</title>' +
+      '<title>OnePath One-Trip Pass - ' + passData.referenceNumber + '</title>' +
       '<style>body{font-family:system-ui,-apple-system,sans-serif;background:#FAF8F2;color:#202A2A;padding:24px;}' +
       '.card{max-width:680px;margin:0 auto;background:#fff;border:1px solid #C9C5B8;border-radius:16px;overflow:hidden;}' +
       '.banner{background:#0B6B66;color:#fff;padding:20px 24px;}.body{padding:24px;line-height:1.55;}' +
       '.box{background:#FAF8F2;border:1px solid #E0DDD3;border-radius:12px;padding:14px 16px;margin:14px 0;}' +
       '.note{background:#FDF5E4;border:1px solid #F2D399;color:#8A5B06;padding:10px 14px;border-radius:10px;font-size:13px;}</style></head>' +
-      '<body><div class="card"><div class="banner"><div style="font-size:12px;opacity:0.9;">EkaPaara — Prototype Demo Pass</div>' +
+      '<body><div class="card"><div class="banner"><div style="font-size:12px;opacity:0.9;">OnePath — Prototype Demo Pass</div>' +
       '<h1 style="margin:6px 0 0;font-size:22px;">' + tr.pass.title + '</h1></div>' +
       '<div class="body"><div class="note">' + tr.prototypeBanner + '</div>' +
       '<div class="box"><div><strong>' + tr.pass.referenceLabel + ':</strong> ' + passData.referenceNumber + '</div>' +
@@ -1340,7 +1340,7 @@
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = 'EkaPaara-Pass-' + passData.referenceNumber + '.html';
+    link.download = 'OnePath-Pass-' + passData.referenceNumber + '.html';
     document.body.appendChild(link);
     link.click();
     link.remove();
@@ -2268,7 +2268,7 @@
       h('div', { className: 'ek-pass' }, [
         h('div', { className: 'ek-pass__banner' }, [
           h('div', null, [
-            h('div', { style: { fontSize: 'var(--text-xs)', opacity: '0.9', fontWeight: '600' } }, 'EkaPaara • ' + tr.pass.subtitle),
+            h('div', { style: { fontSize: 'var(--text-xs)', opacity: '0.9', fontWeight: '600' } }, 'OnePath • ' + tr.pass.subtitle),
             h('h1', { style: { margin: '0.25rem 0 0', fontSize: 'var(--text-2xl)' } }, tr.pass.title),
           ]),
           h(
@@ -2776,7 +2776,7 @@
             {
               type: 'button',
               className: 'ek-brand',
-              'aria-label': 'EkaPaara Home',
+              'aria-label': 'OnePath Home',
               onClick: function () {
                 state.selectedPassOverride = null;
                 state.currentView = 'home';
@@ -2790,7 +2790,7 @@
                 ),
               ]),
               h('span', null, [
-                h('span', { className: 'ek-brand__name' }, 'EkaPaara'),
+                h('span', { className: 'ek-brand__name' }, 'OnePath'),
                 h('span', { className: 'ek-brand__tag' }, tr.brandTagline),
               ]),
             ]

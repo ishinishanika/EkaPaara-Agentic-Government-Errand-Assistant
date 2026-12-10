@@ -1,12 +1,12 @@
 import asyncio, hmac, json, os
 from typing import Literal
-from fastapi import Depends, FastAPI, File, Form, Header, HTTPException, Query, Response, UploadFile
+from fastapi import BackgroundTasks, Depends, FastAPI, File, Form, Header, HTTPException, Query, Response, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
-from . import agent, auth, db, engine, knowledge, mock_services, smart_routes, speech, tools
+from . import agent, auth, db, engine, knowledge, mailer, mock_services, offices, smart_routes, speech, tools
 
-app = FastAPI(title="EkaPaara API", version="0.1.0")
+app = FastAPI(title="OnePath API", version="0.1.0")
 app.add_middleware(CORSMiddleware, allow_origins=[o.strip() for o in os.getenv("FRONTEND_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173").split(",")],
                    allow_methods=["*"], allow_headers=["*"])
 
@@ -162,13 +162,13 @@ def pass_png(cid: str):
 def pass_pdf(cid: str):
     pdf = tools.pass_pdf(cid)
     if not pdf: raise HTTPException(404, "pass not issued yet")
-    return Response(pdf, media_type="application/pdf", headers={"Content-Disposition": f'attachment; filename="EkaPaara-Pass-{cid[:8]}.pdf"'})
+    return Response(pdf, media_type="application/pdf", headers={"Content-Disposition": f'attachment; filename="OnePath-Pass-{cid[:8]}.pdf"'})
 
 @app.get("/api/cases/{cid}/form.pdf")
 def form_pdf(cid: str):
     pdf = tools.form_pdf(cid)
     if not pdf: raise HTTPException(404, "application form not prepared yet")
-    return Response(pdf, media_type="application/pdf", headers={"Content-Disposition": f'attachment; filename="EkaPaara-Form-{cid[:8]}.pdf"'})
+    return Response(pdf, media_type="application/pdf", headers={"Content-Disposition": f'attachment; filename="OnePath-Form-{cid[:8]}.pdf"'})
 
 @app.get("/api/mock/slots/{service}")
 def slots(service: str): return mock_services.slots(service)
@@ -241,8 +241,32 @@ def admin_detail(cid: str):
             "appointment": db.last_appointment(cid), "form": data.get("form") or data.get("wf", {}).get("slots", {}),
             "review_detail": _review(c), "applicant": _applicant(c)}
 
+class SendDoc(BaseModel):
+    document: Literal["pass", "form"]
+
+@app.post("/api/admin/requests/{cid}/send-document", dependencies=[Depends(admin_only)])
+def admin_send_document(cid: str, b: SendDoc):
+    """Email the approved request's One-Trip Pass or application summary (PDF) to the signed-in citizen."""
+    c = _need(cid)
+    if _review(c)["status"] != "approved":
+        raise HTTPException(409, "approve the request before sending its documents")
+    applicant = _applicant(c)
+    if not applicant or not applicant.get("email"):
+        raise HTTPException(409, "this request has no account email, so it cannot be emailed")
+    pdf = tools.pass_pdf(cid) if b.document == "pass" else tools.form_pdf(cid)
+    if not pdf:
+        raise HTTPException(404, "that document is not ready yet")
+    service = offices.SERVICE_NAMES.get(c.get("service") or "", c.get("service") or "your request")
+    reference = (c.get("data") or {}).get("submission", {}).get("reference", "")
+    msg = mailer.build_document_email(b.document, applicant.get("name", ""), service, reference, pdf, applicant["email"])
+    result = mailer.send_email(msg)
+    db.audit(cid, "document_emailed", {"document": b.document, "result": result})
+    if result != "sent":
+        raise HTTPException(503, f"the email was not sent ({result}). Check the email settings in backend/.env.")
+    return {"ok": True, "document": b.document, "to": applicant["email"]}
+
 @app.post("/api/admin/requests/{cid}/respond", dependencies=[Depends(admin_only)])
-def admin_respond(cid: str, b: Respond):
+def admin_respond(cid: str, b: Respond, background: BackgroundTasks):
     c = _need(cid)
     note = b.note.strip()
     if b.action in ("reject", "request_info") and not note:
@@ -254,7 +278,36 @@ def admin_respond(cid: str, b: Respond):
     new = {"status": REVIEW_STATUS[b.action], "note": note, "at": entry["at"], "history": [*rv.get("history", []), entry]}
     db.update_case(cid, data={"review": new})
     db.audit(cid, "officer_response", {"action": b.action, "has_note": bool(note)})
+    # Tell the citizen in their Officer messages tab, so the decision arrives as a message, not only as a status.
+    db.add_chat(cid, "officer", _decision_message(b.action, note))
+    db.audit(cid, "officer_message_sent", {"action": b.action})
+    background.add_task(_email_citizen, cid, b.action, note)
     return {"ok": True, "review": new}
+
+DECISION_TEXT = {
+    "approve": "Good news: an officer has approved your request.",
+    "reject": "An officer could not approve your request.",
+    "request_info": "An officer needs a little more information from you.",
+}
+
+def _email_citizen(cid, action, note):
+    """Email the signed-in applicant about the decision. Guests have no email on record, so nothing is sent."""
+    c = db.get_case(cid)
+    if not c:
+        return
+    applicant = _applicant(c)
+    if not applicant or not applicant.get("email"):
+        db.audit(cid, "email_skipped", {"reason": "no account email", "action": action})
+        return
+    service = offices.SERVICE_NAMES.get(c.get("service") or "", c.get("service") or "Your request")
+    reference = (c.get("data") or {}).get("submission", {}).get("reference", "")
+    msg = mailer.build_decision_email(action, applicant.get("name", ""), service, reference, note, applicant["email"])
+    result = mailer.send_email(msg)
+    db.audit(cid, "email_" + result, {"action": action})
+
+def _decision_message(action, note):
+    text = DECISION_TEXT[action]
+    return f"{text}\n\n{note}" if note else text
 
 # ---- officer <-> citizen chat: quick, direct messages about a request (e.g. a problem with a document) ----
 class ChatMsg(BaseModel):

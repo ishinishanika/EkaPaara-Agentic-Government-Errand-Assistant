@@ -1,0 +1,11 @@
+{
+  "_help": "One-Trip Pass PDF text. Placeholders in {braces} are filled from the case. Edit the wording here; keep the placeholder names.",
+  "title": "OnePath — One-Trip Pass",
+  "header": "Reference: {reference}   |   Service: {service}",
+  "appointment_heading": "Appointment & Office",
+  "appointment_lines": ["Office: {office}", "Date & Time: {when}", "Counter: {counter}"],
+  "bring_heading": "What to Bring (One-Trip Checklist)",
+  "arrival_heading": "Arrival Instructions:",
+  "arrival_text": "Arrive 15 minutes before your slot with original documents and this pass.",
+  "footer": "OnePath Prototype Demo Pass — simulated government appointment & checklist."
+}

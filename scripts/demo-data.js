@@ -25,7 +25,7 @@
         eyebrow: 'Plain-language errand guide',
         title: 'What do you need help with?',
         subtitle:
-          'Explain what you need in everyday words — by typing or speaking. EkaPaara checks what to bring, prepares your paperwork, and asks you before anything is sent.',
+          'Explain what you need in everyday words — by typing or speaking. OnePath checks what to bring, prepares your paperwork, and asks you before anything is sent.',
         inputPlaceholder: 'Example: I need my university transcript for overseas studies…',
         sendBtn: 'Start',
         voiceBtn: 'Speak',
@@ -56,11 +56,11 @@
         },
       },
       chat: {
-        title: 'EkaPaara Assistant',
+        title: 'OnePath Assistant',
         subtitle: 'Guided one-step-at-a-time preparation (Demo)',
         youLabel: 'You',
-        assistantLabel: 'EkaPaara',
-        workingLabel: 'EkaPaara is checking…',
+        assistantLabel: 'OnePath',
+        workingLabel: 'OnePath is checking…',
         placeholder: 'Type your reply or tap a quick option…',
         send: 'Send',
         attach: 'Attach document',
@@ -131,7 +131,7 @@
       },
       approval: {
         badge: 'Approval required before submitting',
-        title: 'Review before EkaPaara submits (Demo)',
+        title: 'Review before OnePath submits (Demo)',
         subtitle: 'Please check every detail below. Nothing is sent until you tap Approve.',
         whatHappensLabel: 'What will happen',
         infoSentLabel: 'Information & documents included',
@@ -233,11 +233,11 @@
         },
       },
       chat: {
-        title: 'EkaPaara සහායකයා',
+        title: 'OnePath සහායකයා',
         subtitle: 'පියවරෙන් පියවර සරල මඟපෙන්වීම (Demo)',
         youLabel: 'ඔබ',
-        assistantLabel: 'EkaPaara',
-        workingLabel: 'EkaPaara පරීක්ෂා කරමින්…',
+        assistantLabel: 'OnePath',
+        workingLabel: 'OnePath පරීක්ෂා කරමින්…',
         placeholder: 'ඔබේ පිළිතුර ටයිප් කරන්න හෝ පහත විකල්පයක් තෝරන්න…',
         send: 'යවන්න',
         attach: 'ලියවිල්ලක් අමුණන්න',
@@ -410,11 +410,11 @@
         },
       },
       chat: {
-        title: 'EkaPaara உதவியாளர்',
+        title: 'OnePath உதவியாளர்',
         subtitle: 'படிப்படியான எளிய வழிகாட்டல் (Demo)',
         youLabel: 'நீங்கள்',
-        assistantLabel: 'EkaPaara',
-        workingLabel: 'EkaPaara சரிபார்க்கிறது…',
+        assistantLabel: 'OnePath',
+        workingLabel: 'OnePath சரிபார்க்கிறது…',
         placeholder: 'உங்கள் பதிலை தட்டச்சு செய்யுங்கள் அல்லது கீழே உள்ள விருப்பத்தைத் தேர்ந்தெடுக்கவும்…',
         send: 'அனுப்பு',
         attach: 'ஆவணம் இணைக்கவும்',
@@ -608,7 +608,7 @@
       statusBadge: 'done',
       hasPass: true,
       passData: {
-        referenceNumber: 'EP-NIC-2026-1904',
+        referenceNumber: 'OP-NIC-2026-1904',
         officeName: 'Department for Registration of Persons — Suhurupaya (Simulated Demo)',
         officeAddress: 'Suhurupaya, Sri Subhuthipura Road, Battaramulla 10120',
         appointmentDate: 'Monday, 14 Dec 2026',
@@ -809,7 +809,7 @@
         en:
           'Online service unavailable in prototype: "' +
           topic +
-          '" cannot be submitted through EkaPaara right now because the simulated utility portal is offline.\n\nWhat you can do right now:\n• Call 1987 (CEB) or 1939 (Water Board) for urgent faults\n• Keep your account number and last bill photo ready\n• Or try our full guided demo for University Transcript, Police Clearance, or ID Renewal.',
+          '" cannot be submitted through OnePath right now because the simulated utility portal is offline.\n\nWhat you can do right now:\n• Call 1987 (CEB) or 1939 (Water Board) for urgent faults\n• Keep your account number and last bill photo ready\n• Or try our full guided demo for University Transcript, Police Clearance, or ID Renewal.',
         si:
           'මෙම පූර්වදර්ශනයේ සේවාව දැනට ලබාගත නොහැක: "' +
           topic +

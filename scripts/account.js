@@ -17,8 +17,8 @@
       name: 'Full name', email: 'Email address', phone: 'Mobile number', nic: 'National ID (optional)', password: 'Password', confirm: 'Confirm password',
       namePh: 'As on your ID', phonePh: '077 123 4567', nicPh: '950720123V or 199507201234', pwPh: 'At least 8 characters',
       show: 'Show password', hide: 'Hide password', nicHelp: 'Used only to fill your forms. You can add it later.',
-      terms: 'I agree that EkaPaara may use my details to prepare my requests.', submitLogin: 'Log in', submitSignup: 'Create account', wait: 'Please wait…',
-      haveNo: 'New to EkaPaara?', haveYes: 'Already have an account?', switchSignup: 'Create an account', switchLogin: 'Log in',
+      terms: 'I agree that OnePath may use my details to prepare my requests.', submitLogin: 'Log in', submitSignup: 'Create account', wait: 'Please wait…',
+      haveNo: 'New to OnePath?', haveYes: 'Already have an account?', switchSignup: 'Create an account', switchLogin: 'Log in',
       strength: ['Too short', 'Weak', 'Okay', 'Strong'], rules: ['8 or more characters', 'A capital letter', 'A small letter', 'A number'],
       fixBelow: 'Please fix the highlighted fields.', welcome: 'Welcome', hi: 'Hello', since: 'Signed in', profile: 'Your details', signedOutDone: 'You are logged out.',
       secure: 'Your password is stored as a one-way hash. We never see it.',
@@ -28,7 +28,7 @@
         password_short: 'Use at least 8 characters.', password_long: 'Use 128 characters or fewer.', password_weak: 'Add a capital letter, a small letter and a number.',
         password_common: 'That password is too common. Pick something harder to guess.', password_has_email: 'Do not use your email name in the password.',
         match: 'The passwords do not match.', terms_required: 'Please accept to continue.', credentials: 'Email or password is not correct.',
-        locked: 'Too many tries. Please wait a few minutes and try again.', network: 'Cannot reach the EkaPaara server. Check your connection and try again.' },
+        locked: 'Too many tries. Please wait a few minutes and try again.', network: 'Cannot reach the OnePath server. Check your connection and try again.' },
     },
     si: {
       login: 'පිවිසෙන්න', signup: 'ගිණුමක් සාදන්න', logout: 'ඉවත් වන්න', account: 'මගේ ගිණුම',
@@ -39,8 +39,8 @@
       name: 'සම්පූර්ණ නම', email: 'ඊමේල් ලිපිනය', phone: 'ජංගම දුරකථන අංකය', nic: 'ජාතික හැඳුනුම්පත (අත්‍යවශ්‍ය නොවේ)', password: 'මුරපදය', confirm: 'මුරපදය තහවුරු කරන්න',
       namePh: 'හැඳුනුම්පතේ ඇති පරිදි', phonePh: '077 123 4567', nicPh: '950720123V හෝ 199507201234', pwPh: 'අවම අක්ෂර 8ක්',
       show: 'මුරපදය පෙන්වන්න', hide: 'මුරපදය සඟවන්න', nicHelp: 'ඔබේ ෆෝම් පිරවීමට පමණක් භාවිතා වේ. පසුව එක් කළ හැක.',
-      terms: 'මගේ ඉල්ලීම් සකස් කිරීමට EkaPaara හට මගේ තොරතුරු භාවිතා කළ හැකි බවට එකඟ වෙමි.', submitLogin: 'පිවිසෙන්න', submitSignup: 'ගිණුම සාදන්න', wait: 'රැඳී සිටින්න…',
-      haveNo: 'EkaPaara වලට අලුත්ද?', haveYes: 'දැනටමත් ගිණුමක් තිබේද?', switchSignup: 'ගිණුමක් සාදන්න', switchLogin: 'පිවිසෙන්න',
+      terms: 'මගේ ඉල්ලීම් සකස් කිරීමට OnePath හට මගේ තොරතුරු භාවිතා කළ හැකි බවට එකඟ වෙමි.', submitLogin: 'පිවිසෙන්න', submitSignup: 'ගිණුම සාදන්න', wait: 'රැඳී සිටින්න…',
+      haveNo: 'OnePath වලට අලුත්ද?', haveYes: 'දැනටමත් ගිණුමක් තිබේද?', switchSignup: 'ගිණුමක් සාදන්න', switchLogin: 'පිවිසෙන්න',
       strength: ['ඉතා කෙටියි', 'දුර්වලයි', 'මධ්‍යමයි', 'ශක්තිමත්'], rules: ['අක්ෂර 8ක් හෝ වැඩි', 'ඉංග්‍රීසි ලොකු අකුරක්', 'ඉංග්‍රීසි කුඩා අකුරක්', 'ඉලක්කමක්'],
       fixBelow: 'කරුණාකර දැක්වූ ක්ෂේත්‍ර නිවැරදි කරන්න.', welcome: 'සාදරයෙන් පිළිගනිමු', hi: 'ආයුබෝවන්', since: 'පිවිසී ඇත', profile: 'ඔබේ තොරතුරු', signedOutDone: 'ඔබ ඉවත් වී ඇත.',
       secure: 'ඔබේ මුරපදය ආපසු හැරවිය නොහැකි ආකාරයෙන් ගබඩා වේ. අපට එය නොපෙනේ.',
@@ -50,7 +50,7 @@
         password_short: 'අවම අක්ෂර 8ක් භාවිතා කරන්න.', password_long: 'අක්ෂර 128 හෝ අඩුවෙන් භාවිතා කරන්න.', password_weak: 'ලොකු අකුරක්, කුඩා අකුරක් සහ ඉලක්කමක් එක් කරන්න.',
         password_common: 'එම මුරපදය ඉතා සාමාන්‍යයි. අනුමාන කිරීමට අපහසු එකක් තෝරන්න.', password_has_email: 'මුරපදයේ ඊමේල් නම භාවිතා නොකරන්න.',
         match: 'මුරපද නොගැලපේ.', terms_required: 'ඉදිරියට යාමට එකඟ වන්න.', credentials: 'ඊමේල් හෝ මුරපදය වැරදියි.',
-        locked: 'උත්සාහ කිරීම් වැඩියි. මිනිත්තු කිහිපයකින් නැවත උත්සාහ කරන්න.', network: 'EkaPaara සේවාදායකයට සම්බන්ධ විය නොහැක. සම්බන්ධතාව පරීක්ෂා කර නැවත උත්සාහ කරන්න.' },
+        locked: 'උත්සාහ කිරීම් වැඩියි. මිනිත්තු කිහිපයකින් නැවත උත්සාහ කරන්න.', network: 'OnePath සේවාදායකයට සම්බන්ධ විය නොහැක. සම්බන්ධතාව පරීක්ෂා කර නැවත උත්සාහ කරන්න.' },
     },
     ta: {
       login: 'உள்நுழைக', signup: 'கணக்கை உருவாக்கு', logout: 'வெளியேறு', account: 'என் கணக்கு',
@@ -61,8 +61,8 @@
       name: 'முழுப் பெயர்', email: 'மின்னஞ்சல் முகவரி', phone: 'மொபைல் எண்', nic: 'தேசிய அடையாள அட்டை (விருப்பம்)', password: 'கடவுச்சொல்', confirm: 'கடவுச்சொல்லை உறுதிப்படுத்து',
       namePh: 'அடையாள அட்டையில் உள்ளபடி', phonePh: '077 123 4567', nicPh: '950720123V அல்லது 199507201234', pwPh: 'குறைந்தது 8 எழுத்துகள்',
       show: 'கடவுச்சொல்லைக் காட்டு', hide: 'கடவுச்சொல்லை மறை', nicHelp: 'உங்கள் படிவங்களை நிரப்ப மட்டுமே பயன்படும். பிறகும் சேர்க்கலாம்.',
-      terms: 'என் கோரிக்கைகளைத் தயாரிக்க EkaPaara என் விவரங்களைப் பயன்படுத்த ஒப்புக்கொள்கிறேன்.', submitLogin: 'உள்நுழைக', submitSignup: 'கணக்கை உருவாக்கு', wait: 'காத்திருக்கவும்…',
-      haveNo: 'EkaPaara-வுக்குப் புதியவரா?', haveYes: 'ஏற்கனவே கணக்கு உள்ளதா?', switchSignup: 'கணக்கை உருவாக்கு', switchLogin: 'உள்நுழைக',
+      terms: 'என் கோரிக்கைகளைத் தயாரிக்க OnePath என் விவரங்களைப் பயன்படுத்த ஒப்புக்கொள்கிறேன்.', submitLogin: 'உள்நுழைக', submitSignup: 'கணக்கை உருவாக்கு', wait: 'காத்திருக்கவும்…',
+      haveNo: 'OnePath-க்குப் புதியவரா?', haveYes: 'ஏற்கனவே கணக்கு உள்ளதா?', switchSignup: 'கணக்கை உருவாக்கு', switchLogin: 'உள்நுழைக',
       strength: ['மிகச் சிறியது', 'பலவீனம்', 'சரி', 'வலிமை'], rules: ['8 அல்லது அதற்கு மேற்பட்ட எழுத்துகள்', 'ஒரு பெரிய ஆங்கில எழுத்து', 'ஒரு சிறிய ஆங்கில எழுத்து', 'ஒரு எண்'],
       fixBelow: 'குறிக்கப்பட்ட புலங்களைச் சரிசெய்யுங்கள்.', welcome: 'வரவேற்கிறோம்', hi: 'வணக்கம்', since: 'உள்நுழைந்துள்ளீர்கள்', profile: 'உங்கள் விவரங்கள்', signedOutDone: 'நீங்கள் வெளியேறிவிட்டீர்கள்.',
       secure: 'உங்கள் கடவுச்சொல் திரும்பப் பெற முடியாத வடிவில் சேமிக்கப்படுகிறது. எங்களுக்குத் தெரியாது.',
@@ -72,7 +72,7 @@
         password_short: 'குறைந்தது 8 எழுத்துகள் பயன்படுத்தவும்.', password_long: '128 எழுத்துகளுக்குள் வைக்கவும்.', password_weak: 'பெரிய எழுத்து, சிறிய எழுத்து, எண் சேர்க்கவும்.',
         password_common: 'அந்தக் கடவுச்சொல் மிகவும் பொதுவானது. ஊகிக்க கடினமானதைத் தேர்ந்தெடுக்கவும்.', password_has_email: 'கடவுச்சொல்லில் மின்னஞ்சல் பெயரைப் பயன்படுத்த வேண்டாம்.',
         match: 'கடவுச்சொற்கள் பொருந்தவில்லை.', terms_required: 'தொடர ஒப்புக்கொள்ளுங்கள்.', credentials: 'மின்னஞ்சல் அல்லது கடவுச்சொல் தவறு.',
-        locked: 'அதிக முயற்சிகள். சில நிமிடங்கள் கழித்து மீண்டும் முயலவும்.', network: 'EkaPaara சேவையகத்தை அடைய முடியவில்லை. இணைப்பைச் சரிபார்த்து மீண்டும் முயலவும்.' },
+        locked: 'அதிக முயற்சிகள். சில நிமிடங்கள் கழித்து மீண்டும் முயலவும்.', network: 'OnePath சேவையகத்தை அடைய முடியவில்லை. இணைப்பைச் சரிபார்த்து மீண்டும் முயலவும்.' },
     },
   };
   function T(l) { return STR[l] || STR.en; }
@@ -237,7 +237,7 @@
   function svgEl(html) { var d = document.createElement('div'); d.innerHTML = html; return d.firstChild; }
   function buildPass(lang, mode) {
     var s = T(lang), signup = mode === 'signup', card = el('div', 'ac-pass'), on = {};
-    var head = el('div', 'ac-pass__h'); head.append(el('span', 'ac-pass__brand', 'EkaPaara'), el('span', 'ac-pass__kind', s.pass));
+    var head = el('div', 'ac-pass__h'); head.append(el('span', 'ac-pass__brand', 'OnePath'), el('span', 'ac-pass__kind', s.pass));
     var route = svgEl('<svg class="ac-route" viewBox="0 0 260 46" aria-hidden="true"><path class="ac-route__bg" d="M8 34C50 34 56 10 100 10s58 24 100 24c24 0 38-10 52-24"/><path class="ac-route__fg" d="M8 34C50 34 56 10 100 10s58 24 100 24c24 0 38-10 52-24"/><circle cx="8" cy="34" r="5" class="ac-route__d"/><circle cx="100" cy="10" r="4" class="ac-route__d"/><circle cx="200" cy="34" r="4" class="ac-route__d"/><circle cx="252" cy="10" r="6" class="ac-route__pin"/></svg>');
     var holder = el('div', 'ac-pass__f'); holder.append(el('span', 'ac-pass__l', s.holder)); on.name = el('b', 'ac-pass__name', signup ? s.yourName : '—'); on.name.dataset.empty = '1'; holder.append(on.name);
     var row = el('div', 'ac-pass__row'), a = el('div', 'ac-pass__f'), b = el('div', 'ac-pass__f');
@@ -283,14 +283,48 @@
   function initials(n) { var p = (n || '?').trim().split(/\s+/); return ((p[0] || '?')[0] + (p.length > 1 ? p[p.length - 1][0] : '')).toUpperCase(); }
 
   // opts: { lang, mode: 'login'|'signup', setMode(m), onDone(user, isNew), onLogout() }
+  // Forgot password: asks for the email. The answer is the same whether or not an account exists.
+  function forgotCard(lang, opts) {
+    var s = T(lang), card = el('div', 'ac-card');
+    var back = el('button', 'ac-link', 'Back to log in'); back.type = 'button';
+    back.addEventListener('click', function () { opts.setMode('login'); });
+    card.append(el('h1', 'ac-title', 'Reset your password'),
+      el('p', 'ac-sub', 'Enter the email you signed up with. If an account matches, we will send a reset link. The link works once and expires in 30 minutes.'));
+    var form = el('form', 'ac-form'); form.noValidate = true;
+    var lab = el('label', 'ac-label', 'Email address'); lab.htmlFor = 'ac-forgot-email';
+    var box = el('div', 'ac-inputbox'), input = el('input', 'ac-input');
+    input.id = 'ac-forgot-email'; input.type = 'email'; input.autocomplete = 'email'; input.placeholder = 'name@example.com';
+    box.append(ic('mail', 18), input);
+    var status = el('p', 'ac-formerr'); status.setAttribute('role', 'status'); status.hidden = true;
+    var go = el('button', 'ek-btn ek-btn--primary ac-submit', 'Send reset link'); go.type = 'submit';
+    form.append(lab, box, status, go);
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var email = input.value.trim();
+      status.className = 'ac-formerr';
+      if (!email) { status.textContent = 'Please enter your email address.'; status.hidden = false; input.focus(); return; }
+      go.disabled = true; go.textContent = s.wait;
+      post('/api/auth/forgot', { email: email }).then(function (r) {
+        go.disabled = false; go.textContent = 'Send reset link';
+        if (r.status === 0) { status.textContent = s.e.network; status.hidden = false; return; }
+        status.className = 'ac-formerr ac-formok';
+        status.textContent = (r.data && r.data.message) || 'If an account exists for that email, a reset link has been sent.';
+        status.hidden = false;
+      });
+    });
+    card.append(form, back);
+    return card;
+  }
+
   function view(opts) {
-    var lang = opts.lang, s = T(lang), mode = opts.mode === 'signup' ? 'signup' : 'login';
+    var lang = opts.lang, s = T(lang), mode = opts.mode === 'signup' ? 'signup' : opts.mode === 'forgot' ? 'forgot' : 'login';
     var wrap = el('section', 'ac-wrap');
     var side = el('aside', 'ac-side');
     side.append(el('h2', 'ac-side__t', s.sideTitle), el('p', 'ac-side__s', s.sideSub));
     var pass = buildPass(lang, mode);
     side.append(pass.node);
     if (user()) { var m = el('div', 'ac-main'); m.append(profile(lang, opts.onLogout)); wrap.append(side, m); return wrap; }
+    if (mode === 'forgot') { var fm = el('div', 'ac-main'); fm.append(forgotCard(lang, opts)); wrap.append(side, fm); return wrap; }
     var card = el('div', 'ac-card');
     var tabs = el('div', 'ac-tabs'); tabs.setAttribute('role', 'tablist');
     [['login', s.login], ['signup', s.signup]].forEach(function (t) {
@@ -301,6 +335,10 @@
     card.append(tabs, el('h1', 'ac-title', signup ? s.signupTitle : s.loginTitle), el('p', 'ac-sub', signup ? s.signupSub : s.loginSub), buildForm(mode, lang, opts.onDone, pass.on ? pass : null));
     var sw = el('p', 'ac-switch', (signup ? s.haveYes : s.haveNo) + ' '); var link = el('button', 'ac-link', signup ? s.switchLogin : s.switchSignup); link.type = 'button';
     link.addEventListener('click', function () { opts.setMode(signup ? 'login' : 'signup'); }); sw.append(link); card.append(sw);
+    if (!signup) {
+      var fp = el('p', 'ac-switch'), fb = el('button', 'ac-link', 'Forgot your password?'); fb.type = 'button';
+      fb.addEventListener('click', function () { opts.setMode('forgot'); }); fp.append(fb); card.append(fp);
+    }
     var main = el('div', 'ac-main'); main.append(card); wrap.append(side, main);
     return wrap;
   }

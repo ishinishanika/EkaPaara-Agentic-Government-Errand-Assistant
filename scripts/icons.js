@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  // EkaPaara icon set. One 32px grid, rounded 2px strokes, two-tone:
+  // OnePath icon set. One 32px grid, rounded 2px strokes, two-tone:
   //   .s  = soft body fill (tinted by --ic-soft, default currentColor at 18%)
   //   .a  = accent stroke, .af = accent fill (--ic-accent, default mango)
   // Everything inherits currentColor, so icons follow light/dark themes and hover states automatically.

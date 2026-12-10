@@ -2,7 +2,7 @@
   'use strict';
 
   // ---------------------------------------------------------------------------
-  // Eka: the EkaPaara robot. One SVG, nine moods, all expressed through the eyes + mouth.
+  // Eka: the OnePath robot. One SVG, nine moods, all expressed through the eyes + mouth.
   //   idle · happy · wink · surprised · sleepy · thinking · working · sad
   // - Base mood follows what the app is doing (sync()); clicks play a short reaction on top.
   // - Eyes follow the pointer. Everything is CSS-driven, so reduced-motion users get static faces.
@@ -267,7 +267,9 @@
     var ctrl = new AbortController();
     var timer = setTimeout(function () { ctrl.abort(); }, 45000);
     return fetch(apiBase() + path, {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      method: 'POST',
+      headers: Object.assign({ 'Content-Type': 'application/json' },
+        window.EkaAccount && window.EkaAccount.authHeader ? window.EkaAccount.authHeader() : {}),
       body: JSON.stringify(body || {}), signal: ctrl.signal,
     }).then(function (r) { clearTimeout(timer); if (!r.ok) throw new Error('http ' + r.status); return r.json(); });
   }

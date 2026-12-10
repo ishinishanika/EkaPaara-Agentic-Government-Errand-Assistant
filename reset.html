@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Reset your password · OnePath</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles/tokens.css" />
+    <link rel="stylesheet" href="styles/global.css" />
+    <link rel="stylesheet" href="styles/account.css" />
+    <style>
+      body { min-height: 100vh; margin: 0; display: grid; place-items: center; padding: 24px; background: var(--color-ivory); }
+      .reset { width: min(440px, 100%); }
+      .reset .ac-card { background: #fff; border: 1px solid var(--color-border); border-radius: 22px; padding: 28px; box-shadow: var(--shadow-md); }
+      .reset h1 { margin: 0 0 6px; font-size: 1.6rem; }
+      .reset .brand { font-family: var(--font-display); font-weight: 800; color: var(--color-deep); text-decoration: none; display: inline-block; margin-bottom: 14px; }
+      .reset .done { color: var(--color-green); font-weight: 700; }
+    </style>
+  </head>
+  <body>
+    <main class="reset">
+      <a class="brand" href="index.html">OnePath</a>
+      <section class="ac-card" aria-labelledby="rs-title">
+        <h1 id="rs-title">Choose a new password</h1>
+        <p class="ac-sub" id="rs-sub">Pick a password you have not used before.</p>
+
+        <form id="rs-form" class="ac-form" novalidate hidden>
+          <div class="ac-field">
+            <label class="ac-label" for="rs-pw">New password</label>
+            <div class="ac-inputbox"><input class="ac-input" id="rs-pw" name="password" type="password" autocomplete="new-password" maxlength="128" aria-describedby="rs-pw-e" /></div>
+            <p class="ac-err" id="rs-pw-e" role="alert" hidden></p>
+            <p class="ac-help">At least 8 characters, with a capital letter, a small letter and a number.</p>
+          </div>
+          <div class="ac-field">
+            <label class="ac-label" for="rs-pw2">Confirm new password</label>
+            <div class="ac-inputbox"><input class="ac-input" id="rs-pw2" name="confirm" type="password" autocomplete="new-password" maxlength="128" aria-describedby="rs-pw2-e" /></div>
+            <p class="ac-err" id="rs-pw2-e" role="alert" hidden></p>
+          </div>
+          <p class="ac-formerr" id="rs-top" role="alert" hidden></p>
+          <button class="ek-btn ek-btn--primary ac-submit" id="rs-go" type="submit">Save new password</button>
+        </form>
+
+        <div id="rs-done" class="done" role="status" hidden>
+          Your password has been changed. <a class="ac-link" href="index.html">Log in with your new password</a>.
+        </div>
+        <div id="rs-bad" class="ac-formerr" role="alert" hidden>
+          This reset link is no longer valid. It may have expired or already been used.
+          <a class="ac-link" href="index.html">Request a new one</a>.
+        </div>
+      </section>
+    </main>
+
+    <script>
+      (function () {
+        var params = new URLSearchParams(location.search);
+        var BASE = (params.get('api') || 'http://localhost:8000').replace(/\/$/, '');
+        var token = params.get('token') || '';
+        var form = document.getElementById('rs-form');
+        var top = document.getElementById('rs-top');
+        var go = document.getElementById('rs-go');
+        var pw = document.getElementById('rs-pw');
+        var pw2 = document.getElementById('rs-pw2');
+        var pwErr = document.getElementById('rs-pw-e');
+        var pw2Err = document.getElementById('rs-pw2-e');
+
+        var MSG = {
+          password_short: 'Use at least 8 characters.',
+          password_long: 'Use 128 characters or fewer.',
+          password_weak: 'Add a capital letter, a small letter and a number.',
+          password_common: 'That password is too common. Pick something harder to guess.',
+          password_has_email: 'Do not use your email name in the password.'
+        };
+
+        function show(el, text) { el.textContent = text || ''; el.hidden = !text; }
+
+        if (!token) {
+          document.getElementById('rs-bad').hidden = false;
+          document.getElementById('rs-sub').hidden = true;
+          return;
+        }
+        form.hidden = false;
+
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          show(pwErr, ''); show(pw2Err, ''); show(top, '');
+          var ok = true;
+          if (pw.value.length < 8) { show(pwErr, MSG.password_short); ok = false; }
+          else if (!(/[a-z]/.test(pw.value) && /[A-Z]/.test(pw.value) && /\d/.test(pw.value))) { show(pwErr, MSG.password_weak); ok = false; }
+          if (pw2.value !== pw.value) { show(pw2Err, 'The passwords do not match.'); ok = false; }
+          if (!ok) { pw.focus(); return; }
+
+          go.disabled = true; go.textContent = 'Saving…';
+          fetch(BASE + '/api/auth/reset', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ token: token, password: pw.value })
+          }).then(function (r) {
+            return r.json().catch(function () { return {}; }).then(function (d) { return { status: r.status, data: d }; });
+          }).then(function (r) {
+            if (r.status === 200) {
+              form.hidden = true; document.getElementById('rs-sub').hidden = true;
+              document.getElementById('rs-done').hidden = false;
+              return;
+            }
+            var errs = r.data && r.data.detail && r.data.detail.errors;
+            if (errs && errs.token) { form.hidden = true; document.getElementById('rs-sub').hidden = true; document.getElementById('rs-bad').hidden = false; return; }
+            if (errs && errs.password) { show(pwErr, MSG[errs.password] || 'Please choose a different password.'); pw.focus(); return; }
+            show(top, r.status === 0 ? 'Cannot reach the OnePath server. Check your connection and try again.' : 'Something went wrong. Please try again.');
+          }).catch(function () {
+            show(top, 'Cannot reach the OnePath server. Check your connection and try again.');
+          }).then(function () {
+            go.disabled = false; go.textContent = 'Save new password';
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
