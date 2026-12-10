@@ -10,9 +10,10 @@
   var STR = {
     en: {
       title: 'Smart tools', sub: 'Two helpers that save you trips and confusion.',
-      tabs: { docs: 'Read my documents', office: 'Plan my trip' },
+      tabs: { docs: 'Read my documents', office: 'Plan my trip', lang: 'Explain official text' },
       cards: { docs: ['Read my documents', 'Add a photo or the text of your NIC, birth certificate or passport. Check it once, then reuse it in forms.'],
-        office: ['Plan my trip', 'Find the right offices, the best order to visit them, opening hours and how to get there.'] },
+        office: ['Plan my trip', 'Find the right offices, the best order to visit them, opening hours and how to get there.'],
+        lang: ['Explain official text', 'Turn dense circulars, letters, or government terms into plain Sinhala, Tamil, or English.'] },
       moreTitle: 'More ways we can help',
       d: { title: 'Read details from your documents', help: 'Add a photo or type the text. You check every detail before anything is saved. Saved details stay on this device.',
         type: 'Document', auto: 'Detect automatically', nic: 'National Identity Card', birth_certificate: 'Birth certificate', passport: 'Passport',
@@ -35,12 +36,19 @@
       doc: { nic: 'NIC', fee_receipt: 'Fee receipt', photo: 'Passport-size photo', proof_of_address: 'Proof of address', birth_certificate: 'Birth certificate', bill: 'Latest bill', meter_photo: 'Photo of the meter' },
       f: { full_name: 'Full name', nic_number: 'NIC number', date_of_birth: 'Date of birth', gender: 'Gender', address: 'Address', passport_number: 'Passport number', passport_expiry: 'Passport expiry date',
         nationality: 'Nationality', place_of_birth: 'Place of birth', father_name: "Father's name", mother_name: "Mother's name", birth_certificate_number: 'Birth certificate number' },
+      l: { title: 'Understand official wording in plain language', help: 'Paste an official letter, circular, or notice. We highlight hard government words and rewrite instructions simply.',
+        input: 'Official text or notice', ph: 'Example: Submit a certified copy and a Grama Niladhari certificate at the shroff counter.',
+        samples: 'Try an example', target: 'Explain in', explain: 'Explain simply', explaining: 'Explaining…', empty: 'Type or paste some official text first.',
+        plain: 'Plain-language version', terms: 'Hard government words explained', glossaryTitle: 'Common official terms glossary',
+        search: 'Filter glossary terms…', none: 'Nothing found.', sourcePhrase: 'Checked phrasebook', sourceModel: 'AI plain-language helper',
+        down: 'Cannot reach the EkaPaara server right now. Start the backend to explain text.' },
     },
     si: {
-      title: 'ස්මාර්ට් මෙවලම්', sub: 'ඔබගේ ගමන් සහ ව්‍යාකූලත්වය අඩු කරන උපකාරක දෙකක්.',
-      tabs: { docs: 'ලේඛන කියවන්න', office: 'ගමන සැලසුම් කරන්න' },
+      title: 'ස්මාර්ට් මෙවලම්', sub: 'ඔබගේ ගමන් සහ ව්‍යාකූලත්වය අඩු කරන උපකාරක තුනක්.',
+      tabs: { docs: 'ලේඛන කියවන්න', office: 'ගමන සැලසුම් කරන්න', lang: 'නිල වචන පැහැදිලි කරන්න' },
       cards: { docs: ['ලේඛන කියවන්න', 'ඔබේ හැඳුනුම්පත, උප්පැන්න සහතිකය හෝ ගමන් බලපත්‍රයේ ඡායාරූපයක් හෝ අකුරු ඇතුළත් කරන්න. එක් වරක් පරීක්ෂා කර ආයෙත් ෆෝරම්වල භාවිත කරන්න.'],
-        office: ['ගමන සැලසුම් කරන්න', 'නිවැරදි කාර්යාල, ඒවාට යා යුතු හොඳම අනුපිළිවෙල, වේලාවන් සහ ළඟා වන ආකාරය සොයාගන්න.'] },
+        office: ['ගමන සැලසුම් කරන්න', 'නිවැරදි කාර්යාල, ඒවාට යා යුතු හොඳම අනුපිළිවෙල, වේලාවන් සහ ළඟා වන ආකාරය සොයාගන්න.'],
+        lang: ['නිල වචන පැහැදිලි කරන්න', 'අපහසු රාජ්‍ය ලිපි හෝ නීති වචන සරල සිංහල, දෙමළ හෝ ඉංග්‍රීසි බවට පත් කරන්න.'] },
       moreTitle: 'අපට උදව් කළ හැකි තවත් ක්‍රම',
       d: { title: 'ඔබේ ලේඛනවලින් තොරතුරු කියවන්න', help: 'ඡායාරූපයක් එක් කරන්න හෝ අකුරු ටයිප් කරන්න. සුරැකීමට පෙර සෑම තොරතුරක්ම ඔබ පරීක්ෂා කරයි. සුරැකි තොරතුරු මෙම උපාංගයේම පවතී.',
         type: 'ලේඛනය', auto: 'ස්වයංක්‍රීයව හඳුනාගන්න', nic: 'ජාතික හැඳුනුම්පත', birth_certificate: 'උප්පැන්න සහතිකය', passport: 'ගමන් බලපත්‍රය',
@@ -63,12 +71,19 @@
       doc: { nic: 'හැඳුනුම්පත', fee_receipt: 'ගාස්තු රිසිට්පත', photo: 'ගමන් බලපත්‍ර ප්‍රමාණයේ ඡායාරූපය', proof_of_address: 'ලිපිනය තහවුරු කිරීමේ ලේඛනය', birth_certificate: 'උප්පැන්න සහතිකය', bill: 'අලුත්ම බිල්පත', meter_photo: 'මීටරයේ ඡායාරූපය' },
       f: { full_name: 'සම්පූර්ණ නම', nic_number: 'හැඳුනුම්පත් අංකය', date_of_birth: 'උපන් දිනය', gender: 'ස්ත්‍රී පුරුෂ භාවය', address: 'ලිපිනය', passport_number: 'ගමන් බලපත්‍ර අංකය', passport_expiry: 'ගමන් බලපත්‍රයේ කල් ඉකුත්වන දිනය',
         nationality: 'ජාතිකත්වය', place_of_birth: 'උපන් ස්ථානය', father_name: 'පියාගේ නම', mother_name: 'මවගේ නම', birth_certificate_number: 'උප්පැන්න සහතික අංකය' },
+      l: { title: 'නිල උපදෙස් සරල භාෂාවෙන් තේරුම් ගන්න', help: 'රජයේ ලිපියක් හෝ දැන්වීමක් මෙහි අලවන්න. අපහසු වචන පැහැදිලි කර සරලව පරිවර්තනය කර දෙන්නෙමු.',
+        input: 'නිල පෙළ හෝ දැන්වීම', ph: 'උදා: Submit a certified copy and a Grama Niladhari certificate.',
+        samples: 'උදාහරණයක් උත්සාහ කරන්න', target: 'පැහැදිලි කරන භාෂාව', explain: 'සරලව පැහැදිලි කරන්න', explaining: 'පැහැදිලි කරමින්…', empty: 'පළමුව නිල පෙළක් ටයිප් කරන්න හෝ අලවන්න.',
+        plain: 'සරල භාෂා අනුවාදය', terms: 'අපහසු රාජ්‍ය වචන පැහැදිලි කිරීම', glossaryTitle: 'පොදු නිල වචන මාලාව',
+        search: 'වචන සොයන්න…', none: 'කිසිවක් හමු නොවීය.', sourcePhrase: 'පරීක්ෂා කළ වාක්‍ය මාලාව', sourceModel: 'AI සරල භාෂා සහායක',
+        down: 'EkaPaara සේවාදායකයට සම්බන්ධ විය නොහැක.' },
     },
     ta: {
-      title: 'ஸ்மார்ட் கருவிகள்', sub: 'உங்கள் பயணங்களையும் குழப்பத்தையும் குறைக்கும் இரண்டு உதவியாளர்கள்.',
-      tabs: { docs: 'ஆவணங்களைப் படிக்க', office: 'பயணத்தைத் திட்டமிட' },
+      title: 'ஸ்மார்ட் கருவிகள்', sub: 'உங்கள் பயணங்களையும் குழப்பத்தையும் குறைக்கும் மூன்று உதவியாளர்கள்.',
+      tabs: { docs: 'ஆவணங்களைப் படிக்க', office: 'பயணத்தைத் திட்டமிட', lang: 'அதிகாரப்பூர்வ உரையை விளக்க' },
       cards: { docs: ['ஆவணங்களைப் படிக்க', 'உங்கள் அடையாள அட்டை, பிறப்புச் சான்றிதழ் அல்லது கடவுச்சீட்டின் புகைப்படம் அல்லது எழுத்துகளைச் சேர்க்கவும். ஒருமுறை சரிபார்த்து, படிவங்களில் மீண்டும் பயன்படுத்தவும்.'],
-        office: ['பயணத்தைத் திட்டமிட', 'சரியான அலுவலகங்கள், செல்ல வேண்டிய சிறந்த வரிசை, நேரங்கள் மற்றும் செல்லும் வழியைக் கண்டறியவும்.'] },
+        office: ['பயணத்தைத் திட்டமிட', 'சரியான அலுவலகங்கள், செல்ல வேண்டிய சிறந்த வரிசை, நேரங்கள் மற்றும் செல்லும் வழியைக் கண்டறியவும்.'],
+        lang: ['அதிகாரப்பூர்வ உரையை விளக்க', 'கடினமான அரச கடிதங்கள் மற்றும் சொற்களை எளிய தமிழ், சிங்களம் அல்லது ஆங்கிலத்தில் புரிந்துகொள்ளுங்கள்.'] },
       moreTitle: 'நாங்கள் உதவக்கூடிய மேலும் சில வழிகள்',
       d: { title: 'உங்கள் ஆவணங்களிலிருந்து விவரங்களைப் படிக்கவும்', help: 'புகைப்படத்தைச் சேர்க்கவும் அல்லது எழுத்துகளைத் தட்டச்சு செய்யவும். சேமிக்கும் முன் ஒவ்வொரு விவரத்தையும் நீங்கள் சரிபார்ப்பீர்கள். சேமித்த விவரங்கள் இந்தச் சாதனத்திலேயே இருக்கும்.',
         type: 'ஆவணம்', auto: 'தானாகக் கண்டறி', nic: 'தேசிய அடையாள அட்டை', birth_certificate: 'பிறப்புச் சான்றிதழ்', passport: 'கடவுச்சீட்டு',
@@ -91,6 +106,12 @@
       doc: { nic: 'அடையாள அட்டை', fee_receipt: 'கட்டண ரசீது', photo: 'கடவுச்சீட்டு அளவு புகைப்படம்', proof_of_address: 'முகவரிச் சான்று', birth_certificate: 'பிறப்புச் சான்றிதழ்', bill: 'சமீபத்திய கட்டண ரசீது', meter_photo: 'மீட்டரின் புகைப்படம்' },
       f: { full_name: 'முழுப் பெயர்', nic_number: 'அடையாள அட்டை எண்', date_of_birth: 'பிறந்த தேதி', gender: 'பாலினம்', address: 'முகவரி', passport_number: 'கடவுச்சீட்டு எண்', passport_expiry: 'கடவுச்சீட்டு காலாவதி தேதி',
         nationality: 'தேசியம்', place_of_birth: 'பிறந்த இடம்', father_name: 'தந்தையின் பெயர்', mother_name: 'தாயின் பெயர்', birth_certificate_number: 'பிறப்புச் சான்றிதழ் எண்' },
+      l: { title: 'அதிகாரப்பூர்வ வழிகாட்டுதலை எளிய மொழியில் புரிந்துகொள்ளுங்கள்', help: 'அரசுக் கடிதம் அல்லது அறிவிப்பை இங்கே ஒட்டவும். கடினமான சொற்களை விளக்கி எளிமையாக மொழிபெயர்ப்போம்.',
+        input: 'அதிகாரப்பூர்வ உரை அல்லது அறிவிப்பு', ph: 'எ.கா: Submit a certified copy and a Grama Niladhari certificate.',
+        samples: 'ஓர் எடுத்துக்காட்டை முயலவும்', target: 'விளக்க வேண்டிய மொழி', explain: 'எளிமையாக விளக்கு', explaining: 'விளக்குகிறது…', empty: 'முதலில் அதிகாரப்பூர்வ உரையை உள்ளிடவும்.',
+        plain: 'எளிய மொழி வடிவம்', terms: 'கடின அரச சொற்களின் விளக்கம்', glossaryTitle: 'பொதுவான அரச சொற்களஞ்சியம்',
+        search: 'சொற்களை வடிகட்டவும்…', none: 'எதுவும் கிடைக்கவில்லை.', sourcePhrase: 'சரிபார்க்கப்பட்ட சொற்றொடர் பட்டியல்', sourceModel: 'AI எளிய மொழி உதவியாளர்',
+        down: 'EkaPaara சேவையகத்தை அடைய முடியவில்லை.' },
     },
   };
 
@@ -118,6 +139,7 @@
     tab: 'docs', lang: 'en', root: null,
     docs: { type: 'auto', text: '', fileName: '', image: null, loading: false, result: null, error: '', toast: '' },
     office: { picks: {}, uni: '', place: 'colombo-fort', loc: null, time: '08:30', date: '', loading: false, plan: null, error: '', catalog: null },
+    langHelper: { text: '', target: 'en', loading: false, result: null, error: '', glossary: null, glossaryLang: '', filter: '' },
   };
 
   function T() { return STR[S.lang] || STR.en; }
@@ -530,20 +552,125 @@
     return box;
   }
 
+  // ---------- 3. plain-language assistant ----------
+  function loadGlossary(target) {
+    var lh = S.langHelper;
+    if (lh.glossaryLang === target && lh.glossary) return;
+    lh.glossaryLang = target;
+    api('GET', '/api/assist/glossary?lang=' + encodeURIComponent(target)).then(function (r) {
+      if (r.status === 200 && r.data && r.data.terms) {
+        lh.glossary = r.data.terms;
+        if (S.tab === 'lang') draw();
+      }
+    });
+  }
+
+  function explainText() {
+    var lh = S.langHelper, t = T();
+    lh.error = '';
+    if (!lh.text.trim()) { lh.error = t.l.empty; lh.result = null; draw(); return; }
+    lh.loading = true; lh.result = null; draw();
+    api('POST', '/api/assist/explain', { text: lh.text, target: lh.target }, 15000).then(function (r) {
+      lh.loading = false;
+      if (r.status === 200 && r.data) { lh.result = r.data; }
+      else { lh.error = errText(r, t.l.down); }
+      draw();
+    });
+  }
+
+  function langPanel() {
+    var t = T(), lh = S.langHelper, box = el('div', 'tl-stack');
+    if (!lh.glossaryLang) lh.target = S.lang;
+    loadGlossary(lh.target);
+
+    var c = el('section', 'tl-card');
+    c.append(el('h2', 'tl-h', t.l.title), el('p', 'tl-help', t.l.help));
+    var ta = el('textarea', 'tl-input tl-text'); ta.rows = 4; ta.placeholder = t.l.ph; ta.value = lh.text; ta.setAttribute('aria-label', t.l.input);
+    ta.addEventListener('input', function () { lh.text = ta.value; });
+    c.append(field(t.l.input, ta));
+
+    var ex = el('div', 'tl-chips'); ex.append(el('span', 'tl-muted', t.l.samples + ':'));
+    (TERM_SAMPLES[S.lang] || TERM_SAMPLES.en).forEach(function (sample) {
+      ex.append(chip(sample.length > 44 ? sample.slice(0, 44) + '…' : sample, false, function () { lh.text = sample; explainText(); }));
+    });
+    c.append(ex);
+
+    var seg = el('div', 'tl-seg'); seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', t.l.target);
+    [['en', 'English'], ['si', 'සිංහල'], ['ta', 'தமிழ்']].forEach(function (opt) {
+      var b = el('button', 'tl-seg__b', opt[1]); b.type = 'button';
+      b.setAttribute('aria-pressed', lh.target === opt[0] ? 'true' : 'false');
+      b.addEventListener('click', function () { lh.target = opt[0]; lh.glossary = null; lh.glossaryLang = ''; draw(); });
+      seg.append(b);
+    });
+    var go = btn('ek-btn--primary', 'translate', lh.loading ? t.l.explaining : t.l.explain, explainText);
+    if (lh.loading) go.disabled = true;
+    var row = el('div', 'tl-row'); row.append(el('span', 'tl-field__l', t.l.target + ':'), seg, go);
+    c.append(row);
+    if (lh.error) c.append(alertEl(lh.error));
+    box.append(c);
+
+    if (lh.result) {
+      var r = lh.result, out = el('section', 'tl-card tl-card--accent tl-out');
+      if (r.translation) {
+        var res = el('div', 'tl-res');
+        res.append(el('span', 'tl-tag', r.translation_source === 'phrasebook' ? t.l.sourcePhrase : t.l.sourceModel),
+          el('h3', 'tl-h3', t.l.plain), el('p', 'tl-res__t', r.translation));
+        out.append(res);
+      } else if (r.note) {
+        out.append(el('p', 'tl-warn', r.note));
+      }
+      if (r.terms && r.terms.length) {
+        out.append(el('h3', 'tl-h3', t.l.terms));
+        r.terms.forEach(function (term) {
+          var card = el('div', 'tl-term');
+          card.append(el('strong', '', term.term[lh.target] || term.term.en), el('p', '', term.explanation));
+          out.append(card);
+        });
+      }
+      box.append(out);
+    }
+
+    var gl = el('section', 'tl-card');
+    gl.append(el('h3', 'tl-h3', t.l.glossaryTitle));
+    var f = el('input', 'tl-input'); f.type = 'search'; f.placeholder = t.l.search; f.value = lh.filter;
+    f.setAttribute('aria-label', t.l.search);
+    f.addEventListener('input', function () { lh.filter = f.value; renderGlossaryList(); });
+    var gList = el('div', 'tl-stack'); gList.id = 'tl-glossary-list';
+    function renderGlossaryList() {
+      gList.textContent = '';
+      var q = (lh.filter || '').trim().toLowerCase();
+      var items = (lh.glossary || []).filter(function (g) {
+        if (!q) return true;
+        var hay = [g.term.en, g.term.si, g.term.ta, g.explanation].join(' ').toLowerCase();
+        return hay.indexOf(q) >= 0;
+      });
+      if (!items.length) { gList.append(el('p', 'tl-muted', t.l.none)); return; }
+      items.forEach(function (g) {
+        var item = el('div', 'tl-term');
+        item.append(el('strong', '', (g.term[lh.target] || g.term.en) + (lh.target !== 'en' ? ' (' + g.term.en + ')' : '')), el('p', '', g.explanation));
+        gList.append(item);
+      });
+    }
+    renderGlossaryList();
+    gl.append(f, gList);
+    box.append(gl);
+    return box;
+  }
+
   // ---------- shell ----------
   function draw() {
     var root = S.root; if (!root) return;
     var t = T(); root.textContent = '';
     var head = el('div', 'tl-head'); head.append(el('h1', 'tl-title', t.title), el('p', 'tl-help', t.sub));
     var tabs = el('div', 'tl-tabs'); tabs.setAttribute('role', 'tablist');
-    [['docs', 'scan'], ['office', 'map']].forEach(function (x) {
+    [['docs', 'scan'], ['office', 'map'], ['lang', 'translate']].forEach(function (x) {
       var b = el('button', 'tl-tab'); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', S.tab === x[0] ? 'true' : 'false');
       b.append(ic(x[1], 18), document.createTextNode(t.tabs[x[0]]));
       b.addEventListener('click', function () { if (S.tab !== x[0]) { S.tab = x[0]; draw(); } });
       tabs.append(b);
     });
     root.append(head, tabs);
-    var panel = S.tab === 'docs' ? docsPanel() : officePanel();
+    var panel = S.tab === 'docs' ? docsPanel() : S.tab === 'office' ? officePanel() : langPanel();
     panel.setAttribute('role', 'tabpanel'); root.append(panel);
   }
 
