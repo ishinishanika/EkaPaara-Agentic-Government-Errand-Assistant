@@ -659,3 +659,6 @@ section[id] { scroll-margin-top: 110px; }
   .badge--a { right: 0; top: -14px; }
   .badge--b { left: 0; }
 }
+
+/* OnePath logo image in the landing header and footer */
+.brand img { border-radius: 0; box-shadow: none; }

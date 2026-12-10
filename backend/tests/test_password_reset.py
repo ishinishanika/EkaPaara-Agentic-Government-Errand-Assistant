@@ -24,7 +24,7 @@ def _signup(email, monkeypatch):
 
 
 def _token_from(msg):
-    return re.search(r"token=([A-Za-z0-9_\-\.]+)", msg.get_content()).group(1)
+    return re.search(r"token=([A-Za-z0-9_\-\.]+)", msg.get_body(("plain",)).get_content()).group(1)
 
 
 def test_signup_sends_a_welcome_email(monkeypatch):

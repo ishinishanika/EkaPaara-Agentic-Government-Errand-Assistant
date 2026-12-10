@@ -45,7 +45,7 @@ def test_approval_emails_the_signed_in_citizen(monkeypatch):
     msg = sent[0]
     assert msg["To"] == "approve-mail@example.com"
     assert msg["Subject"] == "Your OnePath request has been approved"
-    body = msg.get_content()
+    body = msg.get_body(("plain",)).get_content()
     assert "Hello Mail" in body and "University transcript" in body and "All clear." in body
     assert "OP-TR-" in body  # the submission reference is in the email
     assert any(e["action"] == "email_sent" for e in db.store().select("audit_log", {"case_id": cid}))
@@ -95,5 +95,5 @@ def test_send_is_skipped_without_smtp_settings(monkeypatch):
 
 def test_email_body_is_plain_and_addressed_by_first_name():
     msg = mailer.build_decision_email("reject", "Nimali de Silva", "Police clearance", "", "Blurry photo.", "n@example.com")
-    body = msg.get_content()
+    body = msg.get_body(("plain",)).get_content()
     assert body.startswith("Hello Nimali,") and "Blurry photo." in body and "Reference:" not in body

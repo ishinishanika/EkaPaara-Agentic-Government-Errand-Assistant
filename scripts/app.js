@@ -2785,9 +2785,7 @@
             },
             [
               h('span', { className: 'ek-brand__mark', 'aria-hidden': 'true' }, [
-                svgEl(
-                  '<svg width="24" height="24" viewBox="0 0 64 64" fill="none"><path d="M16 33.5C16 24.4 23.4 17 32.5 17H46C47.1 17 48 17.9 48 19V25.5C48 26.6 47.1 27.5 46 27.5H32.5C29.19 27.5 26.5 30.19 26.5 33.5C26.5 36.81 29.19 39.5 32.5 39.5H39.5L47 46C47.8 46.7 47.3 48 46.2 48H32.5C23.4 48 16 41.6 16 33.5Z" fill="#FAF8F2"/><circle cx="44" cy="22.5" r="4.5" fill="#E5A52E"/></svg>'
-                ),
+                h('img', { className: 'ek-brand__img', src: 'assets/brand/onepath-mark.png', alt: '', width: '40', height: '40' }),
               ]),
               h('span', null, [
                 h('span', { className: 'ek-brand__name' }, 'OnePath'),
