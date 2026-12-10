@@ -4,7 +4,7 @@
   // Saved details live only in this browser (localStorage).
   // Sinhala and Tamil wording is a first draft and should be reviewed by native speakers.
 
-  var BASE = function () { return (window.EkaPaaraApi && window.EkaPaaraApi.base) || 'http://localhost:8000'; };
+  var BASE = function () { return (window.EkaPaaraApi && window.EkaPaaraApi.base) || (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localhost:8000' : 'https://onepath-9rc2.onrender.com'); };
   var PROFILE_KEY = 'ekapaara-profile';
 
   var STR = {

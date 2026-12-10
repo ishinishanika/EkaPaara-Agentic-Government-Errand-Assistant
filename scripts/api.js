@@ -3,7 +3,7 @@
   // Thin client for the OnePath FastAPI backend. Every call resolves to null when the
   // backend is unreachable, so the UI silently falls back to its built-in simulation.
   var params = new URLSearchParams(window.location.search);
-  var BASE = (params.get('api') || window.EKAPAARA_API || 'http://localhost:8000').replace(/\/$/, '');
+  var BASE = (params.get('api') || window.EKAPAARA_API || (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localhost:8000' : 'https://onepath-9rc2.onrender.com')).replace(/\/$/, '');
   var TIMEOUT_MS = 3000;
 
   function call(method, path, body, timeoutMs) {

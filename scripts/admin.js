@@ -2,7 +2,7 @@
   'use strict';
 
   // Officer console. All text goes through textContent (never innerHTML): request data comes from citizens.
-  var API = (new URLSearchParams(location.search).get('api') || 'http://localhost:8000').replace(/\/$/, '');
+  var API = (new URLSearchParams(location.search).get('api') || (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localhost:8000' : 'https://onepath-9rc2.onrender.com')).replace(/\/$/, '');
   var KEY = 'ekapaara-admin-token';
   var SERVICE = { transcript: 'University transcript', police: 'Police clearance', nic: 'ID renewal (NIC)', utility: 'Utility issue' };
   var SVC_ICON = { transcript: 'graduation', police: 'shield', nic: 'idcard', utility: 'bolt' };

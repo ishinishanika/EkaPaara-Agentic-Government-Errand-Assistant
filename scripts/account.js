@@ -3,7 +3,7 @@
   // Citizen accounts: log in, sign up, profile. The server checks every field again; the rules here only give faster feedback.
   // Sinhala and Tamil wording is a first draft and should be reviewed by native speakers.
 
-  var BASE = function () { return (window.EkaPaaraApi && window.EkaPaaraApi.base) || 'http://localhost:8000'; };
+  var BASE = function () { return (window.EkaPaaraApi && window.EkaPaaraApi.base) || (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localhost:8000' : 'https://onepath-9rc2.onrender.com'); };
   var TK = 'ekapaara-token', UK = 'ekapaara-user';
   var listeners = [];
 

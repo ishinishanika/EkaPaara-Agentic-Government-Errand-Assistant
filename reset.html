@@ -60,7 +60,7 @@
     <script>
       (function () {
         var params = new URLSearchParams(location.search);
-        var BASE = (params.get('api') || 'http://localhost:8000').replace(/\/$/, '');
+        var BASE = (params.get('api') || (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localhost:8000' : 'https://onepath-9rc2.onrender.com')).replace(/\/$/, '');
         var token = params.get('token') || '';
         var form = document.getElementById('rs-form');
         var top = document.getElementById('rs-top');

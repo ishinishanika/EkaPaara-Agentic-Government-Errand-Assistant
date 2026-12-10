@@ -260,7 +260,7 @@
   }
 
   function apiBase() {
-    return (window.EkaPaaraApi && window.EkaPaaraApi.base) || 'http://localhost:8000';
+    return (window.EkaPaaraApi && window.EkaPaaraApi.base) || (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localhost:8000' : 'https://onepath-9rc2.onrender.com');
   }
 
   function post(path, body) {
